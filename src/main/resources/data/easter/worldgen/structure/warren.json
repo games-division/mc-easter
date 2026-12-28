@@ -1,0 +1,6 @@
+{
+	"type": "easter:warren",
+	"biomes": "#easter:has_structure/warren",
+	"spawn_overrides": {},
+	"step": "surface_structures"
+}

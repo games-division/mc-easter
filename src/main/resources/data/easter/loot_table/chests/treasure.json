@@ -1,0 +1,581 @@
+{
+	"type": "minecraft:chest",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "easter:golden_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": 1
+						}
+					]
+				}
+			]
+		},
+		{
+			"rolls": 3,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "easter:milk_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16224179
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:milk_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16767322
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:milk_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 8308981
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:milk_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 9427834
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:milk_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 12163824
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:milk_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16755038
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:dark_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16224179
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:dark_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16767322
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:dark_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 8308981
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:dark_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 9427834
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:dark_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 12163824
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:dark_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16755038
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:white_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16224179
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:white_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16767322
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:white_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 8308981
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:white_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 9427834
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:white_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 12163824
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:white_chocolate_egg",
+					"weight": 1,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 4
+							}
+						},
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:dyed_color": 16755038
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"rolls": {
+				"type": "minecraft:uniform",
+				"min": 4,
+				"max": 6
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:emerald",
+					"weight": 10,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 6
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:gold_ingot",
+					"weight": 10,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 3,
+								"max": 8
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:diamond",
+					"weight": 6,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 1,
+								"max": 3
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:golden_carrot",
+					"weight": 8,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 2,
+								"max": 5
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:amethyst_shard",
+					"weight": 6,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 3,
+								"max": 8
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:name_tag",
+					"weight": 4,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": 1
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:saddle",
+					"weight": 3,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": 1
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:lead",
+					"weight": 3,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 1,
+								"max": 2
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:cherry_sapling",
+					"weight": 4,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 1,
+								"max": 3
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:experience_bottle",
+					"weight": 6,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 3,
+								"max": 8
+							}
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:golden_apple",
+					"weight": 3,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": 1
+						}
+					]
+				},
+				{
+					"type": "minecraft:item",
+					"name": "easter:sunstone",
+					"weight": 4,
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": {
+								"type": "minecraft:uniform",
+								"min": 4,
+								"max": 8
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

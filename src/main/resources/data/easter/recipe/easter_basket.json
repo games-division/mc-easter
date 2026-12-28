@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" S ",
+		"W W",
+		"WWW"
+	],
+	"key": {
+		"S": "minecraft:stick",
+		"W": "minecraft:wheat"
+	},
+	"result": {
+		"id": "easter:easter_basket"
+	}
+}

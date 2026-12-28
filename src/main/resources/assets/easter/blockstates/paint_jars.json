@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "easter:block/paint_jars"
+			},
+			{
+				"model": "easter:block/paint_jars",
+				"y": 90
+			},
+			{
+				"model": "easter:block/paint_jars",
+				"y": 180
+			},
+			{
+				"model": "easter:block/paint_jars",
+				"y": 270
+			}
+		]
+	}
+}

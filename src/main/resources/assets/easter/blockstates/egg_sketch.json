@@ -1,0 +1,72 @@
+{
+	"variants": {
+		"facing=north": [
+			{
+				"model": "easter:block/egg_sketch_0"
+			},
+			{
+				"model": "easter:block/egg_sketch_1"
+			},
+			{
+				"model": "easter:block/egg_sketch_2"
+			},
+			{
+				"model": "easter:block/egg_sketch_3"
+			}
+		],
+		"facing=east": [
+			{
+				"model": "easter:block/egg_sketch_0",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_sketch_1",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_sketch_2",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_sketch_3",
+				"y": 90
+			}
+		],
+		"facing=south": [
+			{
+				"model": "easter:block/egg_sketch_0",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_sketch_1",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_sketch_2",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_sketch_3",
+				"y": 180
+			}
+		],
+		"facing=west": [
+			{
+				"model": "easter:block/egg_sketch_0",
+				"y": 270
+			},
+			{
+				"model": "easter:block/egg_sketch_1",
+				"y": 270
+			},
+			{
+				"model": "easter:block/egg_sketch_2",
+				"y": 270
+			},
+			{
+				"model": "easter:block/egg_sketch_3",
+				"y": 270
+			}
+		]
+	}
+}

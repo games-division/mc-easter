@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "easter:item/egg_foil",
+		"layer1": "easter:item/dark_chocolate_egg"
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "easter",
+	"version": "${version}",
+	"name": "Easter",
+	"description": "The Easter Bunny's home: a flowery mound, a long winding path, and a vast green cavern, as bright as day, with his egg factory in it.",
+	"authors": ["Games Division"],
+	"license": "MPL-2.0",
+	"environment": "*",
+	"entrypoints": {"main": ["dev.easter.Easter"], "client": ["dev.easter.client.EasterClient"]},
+	"mixins": ["easter.mixins.json", {"config": "easter.client.mixins.json", "environment": "client"}],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

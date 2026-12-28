@@ -1,0 +1,12 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "easter:item/mini_egg",
+		"tints": [
+			{
+				"type": "minecraft:dye",
+				"default": -9894
+			}
+		]
+	}
+}

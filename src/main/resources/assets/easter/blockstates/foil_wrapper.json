@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=x": {
+			"model": "easter:block/foil_wrapper"
+		},
+		"axis=z": {
+			"model": "easter:block/foil_wrapper",
+			"y": 90
+		}
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "easter:hand_painted_egg",
+					"modifier": {
+						"type": "minecraft:copy_components",
+						"include": [
+							"easter:egg_art",
+							"minecraft:custom_name"
+						],
+						"source": "block_entity"
+					}
+				}
+			],
+			"rolls": 1
+		}
+	]
+}

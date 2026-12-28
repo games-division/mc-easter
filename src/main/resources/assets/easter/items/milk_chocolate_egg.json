@@ -1,0 +1,12 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "easter:item/milk_chocolate_egg",
+		"tints": [
+			{
+				"type": "minecraft:dye",
+				"default": -553037
+			}
+		]
+	}
+}

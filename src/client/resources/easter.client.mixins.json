@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.easter.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["SpecialModelRenderersAccessor", "WaterFogMixin"],
+  "injectors": {"defaultRequire": 1}
+}

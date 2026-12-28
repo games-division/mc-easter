@@ -1,0 +1,58 @@
+{
+	"attributes": {
+		"minecraft:audio/background_music": {
+			"default": {
+				"max_delay": 12000,
+				"min_delay": 6000,
+				"sound": "minecraft:music.overworld.meadow"
+			}
+		},
+		"minecraft:audio/ambient_sounds": {},
+		"minecraft:gameplay/natural_mob_spawns": {
+			"spawn_costs": {},
+			"spawns_by_category": {
+				"ambient": [],
+				"axolotls": [],
+				"misc": [],
+				"monster": [],
+				"underground_water_creature": [],
+				"water_ambient": [],
+				"water_creature": [],
+				"creature": [
+					{
+						"type": "minecraft:rabbit",
+						"count": {
+							"type": "minecraft:uniform",
+							"min_inclusive": 2,
+							"max_inclusive": 3
+						},
+						"weight": 3
+					},
+					{
+						"type": "minecraft:chicken",
+						"count": {
+							"type": "minecraft:uniform",
+							"min_inclusive": 1,
+							"max_inclusive": 3
+						},
+						"weight": 2
+					}
+				]
+			}
+		},
+		"minecraft:visual/ambient_light_color": "#5a5848",
+		"minecraft:visual/block_light_tint": "#fffaf0",
+		"minecraft:visual/fog_color": "#d8efc0",
+		"minecraft:visual/sky_color": "#a8dcff"
+	},
+	"carvers": [],
+	"downfall": 0.8,
+	"effects": {
+		"water_color": "#3fc4e4",
+		"grass_color": "#7fd04a",
+		"foliage_color": "#6cc23e"
+	},
+	"features": [],
+	"has_precipitation": false,
+	"temperature": 0.7
+}

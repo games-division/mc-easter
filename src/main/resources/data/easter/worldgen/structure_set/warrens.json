@@ -1,0 +1,18 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"exclusion_zone": {
+			"chunk_count": 12,
+			"other_set": "minecraft:villages"
+		},
+		"salt": 280327,
+		"spacing": 24,
+		"separation": 10
+	},
+	"structures": [
+		{
+			"structure": "easter:warren",
+			"weight": 1
+		}
+	]
+}

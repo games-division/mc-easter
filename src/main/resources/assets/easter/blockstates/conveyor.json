@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "easter:block/conveyor"
+		},
+		"facing=east": {
+			"model": "easter:block/conveyor",
+			"y": 90
+		},
+		"facing=south": {
+			"model": "easter:block/conveyor",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "easter:block/conveyor",
+			"y": 270
+		}
+	}
+}

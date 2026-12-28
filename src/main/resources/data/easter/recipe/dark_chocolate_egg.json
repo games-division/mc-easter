@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:cocoa_beans",
+		"minecraft:cocoa_beans",
+		"minecraft:cocoa_beans",
+		"minecraft:cocoa_beans",
+		"minecraft:sugar"
+	],
+	"result": {
+		"id": "easter:dark_chocolate_egg",
+		"count": 4,
+		"components": {
+			"minecraft:dyed_color": 12163824
+		}
+	}
+}

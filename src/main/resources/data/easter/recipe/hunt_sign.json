@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"PPP",
+		"PEP",
+		"S S"
+	],
+	"key": {
+		"P": "#minecraft:planks",
+		"E": "#minecraft:eggs",
+		"S": "minecraft:stick"
+	},
+	"result": {
+		"id": "easter:hunt_sign"
+	}
+}

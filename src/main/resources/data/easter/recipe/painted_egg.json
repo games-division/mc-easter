@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:eggs",
+		"minecraft:pink_dye",
+		"minecraft:yellow_dye",
+		"minecraft:light_blue_dye"
+	],
+	"result": {
+		"id": "easter:painted_egg"
+	}
+}

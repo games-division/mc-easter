@@ -1,0 +1,9 @@
+{
+	"model": {
+		"type": "minecraft:special",
+		"base": "easter:item/hand_painted_egg",
+		"model": {
+			"type": "easter:hand_painted_egg"
+		}
+	}
+}

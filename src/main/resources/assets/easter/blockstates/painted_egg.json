@@ -1,0 +1,34 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "easter:block/painted_egg_0"
+			},
+			{
+				"model": "easter:block/painted_egg_0",
+				"y": 90
+			},
+			{
+				"model": "easter:block/painted_egg_1"
+			},
+			{
+				"model": "easter:block/painted_egg_1",
+				"y": 90
+			},
+			{
+				"model": "easter:block/painted_egg_2"
+			},
+			{
+				"model": "easter:block/painted_egg_2",
+				"y": 90
+			},
+			{
+				"model": "easter:block/painted_egg_3"
+			},
+			{
+				"model": "easter:block/painted_egg_3",
+				"y": 90
+			}
+		]
+	}
+}

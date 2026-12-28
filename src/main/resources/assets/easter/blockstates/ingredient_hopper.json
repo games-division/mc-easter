@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "easter:block/ingredient_hopper"
+		},
+		"facing=east": {
+			"model": "easter:block/ingredient_hopper",
+			"y": 90
+		},
+		"facing=south": {
+			"model": "easter:block/ingredient_hopper",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "easter:block/ingredient_hopper",
+			"y": 270
+		}
+	}
+}

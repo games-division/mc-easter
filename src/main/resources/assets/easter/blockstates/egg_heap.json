@@ -1,0 +1,96 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "easter:block/egg_heap_0"
+			},
+			{
+				"model": "easter:block/egg_heap_0",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_heap_0",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_heap_0",
+				"y": 270
+			},
+			{
+				"model": "easter:block/egg_heap_3"
+			},
+			{
+				"model": "easter:block/egg_heap_3",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_heap_3",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_heap_3",
+				"y": 270
+			},
+			{
+				"model": "easter:block/egg_heap_1"
+			},
+			{
+				"model": "easter:block/egg_heap_1",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_heap_1",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_heap_1",
+				"y": 270
+			},
+			{
+				"model": "easter:block/egg_heap_4"
+			},
+			{
+				"model": "easter:block/egg_heap_4",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_heap_4",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_heap_4",
+				"y": 270
+			},
+			{
+				"model": "easter:block/egg_heap_2"
+			},
+			{
+				"model": "easter:block/egg_heap_2",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_heap_2",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_heap_2",
+				"y": 270
+			},
+			{
+				"model": "easter:block/egg_heap_5"
+			},
+			{
+				"model": "easter:block/egg_heap_5",
+				"y": 90
+			},
+			{
+				"model": "easter:block/egg_heap_5",
+				"y": 180
+			},
+			{
+				"model": "easter:block/egg_heap_5",
+				"y": 270
+			}
+		]
+	}
+}
