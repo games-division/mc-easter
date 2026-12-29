@@ -29,8 +29,8 @@ import org.jspecify.annotations.Nullable;
 /** The eggs riding on the belts, and what moves in the machines over them, all worked out from the time ({@link EggLine}). */
 final class FactoryRenderer implements BlockEntityRenderer<FactoryBlockEntity, FactoryRenderer.State> {
 	static final Identifier WHITE = Easter.id("textures/entity/white.png");
-	/** How high the end of a spout is over the belt's floor, and the top of a mould, in pixels. */
-	private static final float SPOUT = 48, MOULD = 9.7F;
+	/** How high the end of a nozzle is over the belt's floor, and the top of a mould, in pixels. */
+	private static final float SPOUT = 20, MOULD = 9.7F;
 	private static final int[] CHOCOLATE = {0x8A4F2C, 0x4A2819, 0xF6E7C6};
 
 	enum Kind { BELT, PRESS, WRAPPER, PADDLE }
@@ -45,6 +45,8 @@ final class FactoryRenderer implements BlockEntityRenderer<FactoryBlockEntity, F
 		float turn, move;
 		/** Under a spout, which chocolate it pours (or -1), and the ends of what's in the air, in pixels. */
 		int spout = -1;
+		/** The underside of the arm its nozzle hangs from, in pixels: a block higher in Warrens from before 0.9.1. */
+		float arm;
 		float low, high;
 		/** How full the mould is, or -1 to go by what's on the belt. */
 		float fill = -1;
@@ -84,6 +86,7 @@ final class FactoryRenderer implements BlockEntityRenderer<FactoryBlockEntity, F
 			s.kind = Kind.BELT;
 			s.spout = ModBlocks.STREAMS.indexOf(level.getBlockState(be.getBlockPos().above()).getBlock());
 			s.low = s.high = SPOUT;
+			s.arm = ModBlocks.STREAMS.contains(level.getBlockState(be.getBlockPos().above(2)).getBlock()) ? 48 : 32;
 			if (on < 0 || be.load() == EggLine.NOTHING) {
 				return;
 			}
@@ -129,7 +132,7 @@ final class FactoryRenderer implements BlockEntityRenderer<FactoryBlockEntity, F
 		}
 		int light = s.lightCoords, load = s.load;
 		long egg = s.egg;
-		float move = s.move, low = s.low, high = s.high, fill = s.fill;
+		float move = s.move, low = s.low, high = s.high, arm = s.arm, fill = s.fill;
 		pose.pushPose();
 		pose.translate(0.5F, 0, 0.5F);
 		pose.scale(1 / 16F, 1 / 16F, 1 / 16F);
@@ -138,7 +141,9 @@ final class FactoryRenderer implements BlockEntityRenderer<FactoryBlockEntity, F
 				if (s.spout >= 0) {
 					int colour = CHOCOLATE[s.spout];
 					collector.submitCustomGeometry(pose, RenderTypes.entityCutout(WHITE), (p, to) -> {
-						Boxes b = new Boxes(p, to, light).colour(colour).round(0, 0, 2.4F, SPOUT - 1, SPOUT);
+						Boxes b = new Boxes(p, to, light).colour(0xC9764F).round(0, 0, 2.6F, SPOUT + 2, arm)
+								.colour(0xE8B08A).round(0, 0, 3.4F, SPOUT, SPOUT + 2).round(0, 0, 3.4F, arm - 1.5F, arm)
+								.colour(colour).round(0, 0, 2.2F, SPOUT - 0.5F, SPOUT + 0.1F);
 						if (high - low > 0.1F) {
 							b.round(0, 0, 1.4F, low, high);
 							if (low <= MOULD) {

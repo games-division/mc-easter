@@ -173,10 +173,10 @@ public final class FactoryPlan {
 			set(cx, 8, cz + dz, Blocks.STRIPPED_CHERRY_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
 		}
 		set(cx, 7, cz, ModBlocks.PADDLE);
-		set(-48, 4, cz, Blocks.CUT_COPPER_SLAB.waxed().unaffected());
-		set(-49, 4, cz, Blocks.CUT_COPPER_SLAB.waxed().unaffected());
-		set(-50, 4, cz, Blocks.COPPER_BLOCK.waxed().unaffected());
-		set(-50, 3, cz, stream);
+		// Low over the line; the nozzle under the end of it is drawn with the chocolate (FactoryRenderer).
+		set(-48, 3, cz, Blocks.CUT_COPPER_SLAB.waxed().unaffected());
+		set(-49, 3, cz, Blocks.CUT_COPPER_SLAB.waxed().unaffected());
+		set(-50, 3, cz, Blocks.COPPER_BLOCK.waxed().unaffected());
 		set(-50, 2, cz, stream);
 	}
 

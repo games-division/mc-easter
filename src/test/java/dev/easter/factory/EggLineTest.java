@@ -47,9 +47,9 @@ class EggLineTest {
 	@Test
 	void itPoursOnlyWhileTheMouldIsUnderIt() {
 		assertTrue(EggLine.pour(0.05)[0] == EggLine.pour(0.05)[1] && EggLine.pour(0.95)[0] == EggLine.pour(0.95)[1]);
-		assertTrue(EggLine.pour(0.2)[0] > 0.1 && EggLine.pour(0.2)[1] == 1, "on its way down");
+		assertTrue(EggLine.pour(0.22)[0] > 0.1 && EggLine.pour(0.22)[1] == 1, "on its way down");
 		assertTrue(EggLine.pour(0.5)[0] == 0 && EggLine.pour(0.5)[1] == 1, "running");
-		assertTrue(EggLine.pour(0.8)[0] == 0 && EggLine.pour(0.8)[1] < 0.9, "the last of it");
+		assertTrue(EggLine.pour(0.78)[0] == 0 && EggLine.pour(0.78)[1] < 0.9, "the last of it");
 		assertTrue(EggLine.fill(0.2) == 0 && EggLine.fill(0.5) == 0.5 && EggLine.fill(0.8) == 1);
 	}
 }

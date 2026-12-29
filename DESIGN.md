@@ -293,3 +293,10 @@ Owner: "Once done with the Hunt setup we need to do the egg painting. That I see
 - **The older Painted Egg** (an egg and 3 dyes, with a pattern of its own) stays as the Bunny's studio ornament.
 - **Not built:** copying a painting on to more eggs, saving or sharing designs, hanging eggs on an egg tree.
 - **Not tested:** two players at once, or alongside the other mods.
+
+### 0.9.1: lower spouts (2026-12-29)
+
+Owner: "On the egg mould filling I would lower the liquid milk arm/dispenser so that it isn't as high up. This will give a better effect."
+
+- All three arms are a block lower, with a copper nozzle that ends 10 pixels over the moulds, so the chocolate falls about a quarter as far.
+- The nozzle is drawn, not built: in Warrens from before 0.9.1 the arm stays where it was and a longer pipe comes down from it to the same height.

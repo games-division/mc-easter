@@ -48,7 +48,7 @@ public final class EggLine {
 	}
 
 	/** The mould is under the spout for this much of its way over the block: the chocolate lands in it from the first to the second. */
-	private static final double LANDS = 0.25, STOPS = 0.75, FALLS = 0.1;
+	private static final double LANDS = 0.25, STOPS = 0.75, FALLS = 0.06;
 
 	/**
 	 * The chocolate in the air as the mould it's meant for goes by, {@code on} the way over the block under the spout: how
