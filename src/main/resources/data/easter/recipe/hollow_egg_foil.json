@@ -1,0 +1,8 @@
+{
+	"type": "minecraft:crafting_dye",
+	"dye": "#minecraft:dyes",
+	"result": {
+		"id": "easter:hollow_egg"
+	},
+	"target": "easter:hollow_egg"
+}

@@ -88,8 +88,9 @@ public class EasterBunny extends PathfinderMob implements Merchant {
 		getNavigation().setCanOpenDoors(true);
 	}
 
+	/** The range is how far he can plan a walk: it's about 25 blocks from his garden, up the stairs, to his desk. */
 	public static AttributeSupplier.Builder createAttributes() {
-		return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.MOVEMENT_SPEED, 0.28).add(Attributes.STEP_HEIGHT, 1);
+		return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.MOVEMENT_SPEED, 0.28).add(Attributes.FOLLOW_RANGE, 40).add(Attributes.STEP_HEIGHT, 1);
 	}
 
 	/** Sets him down in his garden, with a place to work. */

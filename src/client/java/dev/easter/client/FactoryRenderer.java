@@ -48,6 +48,8 @@ final class FactoryRenderer implements BlockEntityRenderer<FactoryBlockEntity, F
 		/** The underside of the arm its nozzle hangs from, in pixels: a block higher in Warrens from before 0.9.1. */
 		float arm;
 		float low, high;
+		/** Whether this is a press with a belt under it. */
+		boolean stamps;
 		/** How full the mould is, or -1 to go by what's on the belt. */
 		float fill = -1;
 	}
@@ -108,10 +110,18 @@ final class FactoryRenderer implements BlockEntityRenderer<FactoryBlockEntity, F
 		s.turn = state.getValue(MachineBlock.AXIS) == Direction.Axis.X ? 0 : 90;
 		boolean resting = gap == 0;
 		s.move = switch (s.kind) {
-			case PRESS -> on < 0 ? 0 : (float) Math.max(0, 1 - Math.abs(on - 0.5) * 4);
+			case PRESS -> (float) EggLine.press(time, be.along(), gap)[1];
 			case WRAPPER -> resting ? 0 : (float) (time * 14 % 360);
 			default -> resting ? 0 : (float) (time * 2.5 % 360);
 		};
+		BlockState belt = s.kind == Kind.PRESS ? level.getBlockState(be.getBlockPos().below(2)) : state;
+		s.stamps = belt.is(ModBlocks.CONVEYOR);
+		if (s.stamps) {
+			Direction way = belt.getValue(HorizontalDirectionalBlock.FACING);
+			float off = (float) EggLine.press(time, be.along(), gap)[0] * 16;
+			s.x = off * way.getStepX();
+			s.z = off * way.getStepZ();
+		}
 	}
 
 	/** The way an egg is going as it comes onto this belt: round a corner if the only belt leading here is at the side. */
@@ -159,10 +169,21 @@ final class FactoryRenderer implements BlockEntityRenderer<FactoryBlockEntity, F
 				pose.rotateDegrees(Axis.YP, s.turn);
 				collector.submitCustomGeometry(pose, RenderTypes.entityCutout(WHITE), (p, to) -> load(new Boxes(p, to, light), load, egg, fill));
 			}
-			case PRESS -> collector.submitCustomGeometry(pose, RenderTypes.entityCutout(WHITE), (p, to) -> {
-				float foot = 8.5F - move * 8;
-				new Boxes(p, to, light).colour(0xD9D5DE).round(0, 0, 1.4F, foot, 11).colour(0xF7A8C4).round(0, 0, 5, foot - 1.5F, foot).colour(0xFFFFFF).round(0, 0, 3.6F, foot - 2.2F, foot - 1.5F);
-			});
+			case PRESS -> {
+				// A bell that comes down over the mould, on a ram that slides along a rail. Its edge is 6 pixels under this block, and goes down to the belt.
+				float edge = s.stamps ? -6 - move * 18 : 2 - move * 8, x = s.stamps ? s.x : 0, z = s.stamps ? s.z : 0, turn = s.turn;
+				pose.pushPose();
+				pose.rotateDegrees(Axis.YP, turn);
+				collector.submitCustomGeometry(pose, RenderTypes.entityCutout(WHITE), (p, to) -> new Boxes(p, to, light).colour(0x8E94A0).box(-15, 14, -1.6F, 15, 15.9F, 1.6F));
+				pose.popPose();
+				pose.translate(x, 0, z);
+				collector.submitCustomGeometry(pose, RenderTypes.entityCutout(WHITE), (p, to) -> new Boxes(p, to, light)
+						.colour(0xC9764F).box(-3, 11.5F, -3, 3, 14.5F, 3)
+						.colour(0xD9D5DE).round(0, 0, 1.5F, edge + 11, 12)
+						.colour(0xE8B08A).round(0, 0, 3.2F, edge + 10, edge + 11.5F)
+						.colour(0xF7A8C4).box(-5.8F, edge + 1.5F, -5.8F, 5.8F, edge + 10, 5.8F)
+						.colour(0xFFFFFF).box(-6.1F, edge, -6.1F, 6.1F, edge + 1.5F, 6.1F).box(-5.9F, edge + 5, -5.9F, 5.9F, edge + 6.5F, 5.9F));
+			}
 			case WRAPPER -> {
 				pose.rotateDegrees(Axis.YP, s.turn);
 				for (int side = -1; side <= 1; side += 2) {

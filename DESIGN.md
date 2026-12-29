@@ -300,3 +300,24 @@ Owner: "On the egg mould filling I would lower the liquid milk arm/dispenser so 
 
 - All three arms are a block lower, with a copper nozzle that ends 10 pixels over the moulds, so the chocolate falls about a quarter as far.
 - The nozzle is drawn, not built: in Warrens from before 0.9.1 the arm stays where it was and a longer pipe comes down from it to the same height.
+
+### 0.10.0: hot cross buns and the large hollow egg (2026-12-29)
+
+Owner: "Yes, build them", of the two things left in section 4. The details are the builder's:
+
+- **Hot cross bun:** 3 wheat in a row, sugar above and sweet berries below, makes 2. Fills 2 drumsticks, and twice that on Good Friday, with a line over the hotbar (as the fish).
+- **Large hollow egg:** 4 chocolate eggs of any kind in a ring. Any dyes change its foil, with something in it or not.
+- **Hiding:** put it down and click it with something: the whole stack goes in, and it's tied with a ribbon. Nothing that can't go in a shulker box, and a hollow egg can't go in one itself. Holding the button down doesn't crack it again.
+- **Giving:** break it to pick it up. The tooltip says there's something inside and who from, not what; players' games aren't told what's in one that's been put down.
+- **Opening:** three taps, a longer crack each time. Out come the present and 4 mini eggs of shell. Where a claim lets you build only.
+- What's inside is never lost: mined, broken in Creative, blown up, its floor taken away, or the item burnt.
+- Runs with the other mods on Farm Dev. **Not tested:** two real players at once.
+
+### 0.11.0: caves in different places, a proper staircase, and a press that presses (2026-12-29)
+
+Owner: "The side cave with the treasure appears to always be in the same spot, and originally I asked for several. Can we adjust to be in random places, and more than one." "The stairs in the Easter Bunny's house are a little awkward." "And the egg press(?) doesn't come down close enough to the moulds."
+
+- **Caves** (`WarrenShape.dig`): there were six, always in the same six places and too well hidden. Now 4 to 10 or so in the walls (6 or 7 on average over 150 seeds), and a one in two chance of one behind each fall. Place, direction, length, size and look all come from the Warren's seed. Each is checked for solid rock all round and a way to walk to it. Petals on the ground and a glow through the vines hint at the way in.
+- **Stairs:** two wide, up the east side to a landing in the corner, then west along the back and out into the middle of the studio. A slab at the bottom, so you can get on from the room too. The bookshelves line the stairwell.
+- **The Bunny's range** is 40 (was 16), or he can't plan a walk that long and climbs the wall instead.
+- **Press** (`EggLine.press`): a bell that goes along with each mould, comes down over it to the belt, and lifts off an egg. The packing shed's press does the same over the baskets. Drawn, so it works in Warrens already made; the caves and stairs are only in Warrens made from 0.11.0 on.

@@ -63,6 +63,25 @@ public final class EggLine {
 		return clamp((on - LANDS) / (STOPS - LANDS));
 	}
 
+	/**
+	 * What the press is doing: where its head is, in blocks along the belt from the middle of this one, and how far down
+	 * it is, 0 to 1. It goes along with each mould, right down over it as the egg's made, then goes back for the next.
+	 */
+	public static double[] press(double time, int along, int gap) {
+		if (gap <= 0) {
+			return new double[] {0, 0};
+		}
+		double far = floorMod(time / TICKS_PER_BLOCK - along, gap);
+		if (far >= 1) {
+			return new double[] {0.5 - ease((far - 1) / (gap - 1)), 0};
+		}
+		return new double[] {far - 0.5, ease(clamp(Math.min(far, 1 - far) / 0.35))};
+	}
+
+	private static double ease(double t) {
+		return t * t * (3 - 2 * t);
+	}
+
 	private static double clamp(double v) {
 		return Math.min(1, Math.max(0, v));
 	}

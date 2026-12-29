@@ -53,6 +53,7 @@ import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -507,8 +508,12 @@ public class WarrenPiece extends StructurePiece {
 			}
 			roof(gap, edge);
 			WarrenShape.Cave cave = shape.cave(x, z);
-			if (cave != null && cave.kind() % 3 != 0 && edge < 1.05 && cave.offPassage(x, z) < 2) {
-				vines(gap.top() - 1, 2); // hides the way in
+			if (cave != null && cave.fall() == 0 && cave.offMiddle(x, z) > cave.r()) {
+				if (edge < 1.05) {
+					vines(gap.top() - 1, 2); // hides the way in
+				} else if (cave.offPassage(x, z) < 0.8 && Math.floorMod(x + z, 4) == 0) {
+					set(roof, ModBlocks.SUNSTONE); // a glow through the vines
+				}
 			}
 			// The ground.
 			if (sweet) {
@@ -553,6 +558,11 @@ public class WarrenPiece extends StructurePiece {
 				return;
 			}
 			if (trail) {
+				return;
+			}
+			if (shape.offMouth(x, z) < 5.5 && shape.dice(x, 76, z) < 0.45) { // a hint that there's something here
+				set(ground, Blocks.MOSS_BLOCK);
+				set(ground + 1, Blocks.PINK_PETALS.defaultBlockState().setValue(BlockStateProperties.FLOWER_AMOUNT, 1 + (int) (shape.dice(x, 77, z) * 4)));
 				return;
 			}
 			double dice = shape.dice(x, 73, z), blooms = shape.noise(x / 7.0, z / 7.0, 22);

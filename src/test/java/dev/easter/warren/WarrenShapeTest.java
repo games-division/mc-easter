@@ -198,12 +198,34 @@ class WarrenShapeTest {
 				}
 			}
 			assertTrue(been.containsKey(key(-75, 82)), "the store, seed " + seed);
-			assertEquals(6, shape.caves.size());
+			assertTrue(shape.caves.size() >= 5, "seed " + seed + " " + shape.caves);
 			for (WarrenShape.Cave cave : shape.caves) {
 				assertTrue(been.containsKey(key(cave.x(), cave.z())), "seed " + seed + " " + cave);
 				assertTrue(shape.cave(cave.x(), cave.z()) == cave, "hidden: " + cave);
 			}
 		}
+	}
+
+	/** Several caves in every Warren, never crowded, and not in the same places. */
+	@Test
+	void theCavesAreInDifferentPlaces() {
+		java.util.Set<Integer> counts = new java.util.TreeSet<>();
+		java.util.Set<Long> places = new java.util.HashSet<>();
+		int all = 0, warrens = 150;
+		for (long seed = 0; seed < warrens; seed++) {
+			WarrenShape shape = new WarrenShape(seed * 7919 - 400, 70, -30);
+			counts.add(shape.caves.size());
+			for (WarrenShape.Cave cave : shape.caves) {
+				assertTrue(Math.abs(cave.x()) + cave.r() < 122 && Math.abs(cave.z()) + cave.r() < 122, cave.toString());
+				if (cave.fall() == 0) {
+					all++;
+					places.add(key(Math.floorDiv(cave.x(), 8), Math.floorDiv(cave.z(), 8)));
+				}
+			}
+		}
+		System.out.println("caves in a Warren: " + counts + ", on average " + (double) all / warrens + " in the walls; places: " + places.size());
+		assertTrue(java.util.Collections.min(counts) >= 4, counts.toString());
+		assertTrue(places.size() > 40, "places " + places.size());
 	}
 
 	/** Every stone rabbit stands on the ground, reaches the roof, and keeps clear of the factory, the shelves and the way through. */

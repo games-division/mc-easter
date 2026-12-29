@@ -1,0 +1,22 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" E ",
+		"E E",
+		" E "
+	],
+	"key": {
+		"E": [
+			"easter:milk_chocolate_egg",
+			"easter:dark_chocolate_egg",
+			"easter:white_chocolate_egg"
+		]
+	},
+	"result": {
+		"id": "easter:hollow_egg",
+		"components": {
+			"minecraft:dyed_color": 16224179
+		}
+	}
+}

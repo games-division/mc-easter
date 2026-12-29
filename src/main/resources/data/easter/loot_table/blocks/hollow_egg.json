@@ -1,0 +1,23 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "easter:hollow_egg",
+					"modifier": {
+						"type": "minecraft:copy_components",
+						"include": [
+							"easter:egg_gift",
+							"minecraft:dyed_color",
+							"minecraft:custom_name"
+						],
+						"source": "block_entity"
+					}
+				}
+			],
+			"rolls": 1
+		}
+	]
+}

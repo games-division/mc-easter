@@ -35,6 +35,8 @@ public class EasterClient implements ClientModInitializer {
 		HuntSignBlock.screen = HuntScreen::open;
 		BlockEntityRendererRegistry.register(ModBlockEntities.HAND_PAINTED_EGG, context -> new HandPaintedEggRenderer());
 		HandPaintedEggRenderer.AsItem.register();
+		BlockEntityRendererRegistry.register(ModBlockEntities.HOLLOW_EGG, context -> new HollowEggRenderer());
+		HollowEggRenderer.AsItem.register();
 		PaintJarsBlock.screen = PaintScreen::open;
 		FluidRenderingRegistry.register(ModFluids.CHOCOLATE, ModFluids.FLOWING_CHOCOLATE, new FluidModel.Unbaked(
 				new Material(Easter.id("block/chocolate_still")), new Material(Easter.id("block/chocolate_flow")), null, null));

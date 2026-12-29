@@ -4,6 +4,7 @@
 package dev.easter.registry;
 
 import dev.easter.Easter;
+import dev.easter.gift.EggGift;
 import dev.easter.paint.EggArt;
 import java.util.List;
 import java.util.function.Function;
@@ -37,6 +38,10 @@ public final class ModItems {
 	public static final DataComponentType<EggArt> EGG_ART = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Easter.id("egg_art"),
 			DataComponentType.<EggArt>builder().persistent(EggArt.CODEC).networkSynchronized(EggArt.STREAM_CODEC).build());
 
+	/** What's hidden in a hollow egg. */
+	public static final DataComponentType<EggGift> EGG_GIFT = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Easter.id("egg_gift"),
+			DataComponentType.<EggGift>builder().persistent(EggGift.CODEC).networkSynchronized(EggGift.STREAM_CODEC).build());
+
 	/** As a cookie, but can be eaten on a full stomach. */
 	private static final FoodProperties EGG_FOOD = new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).alwaysEdible().build();
 	/** Each chocolate gives its power for a while. */
@@ -54,6 +59,10 @@ public final class ModItems {
 	/** Small enough to eat in half the time: what a chick scratches up at Easter. */
 	public static final Item MINI_EGG = register("mini_egg", props -> new Item(props.food(
 			new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().build(), Consumables.defaultFood().consumeSeconds(0.8F).build())));
+
+	/** Twice as filling on Good Friday (see GoodFriday). */
+	public static final Item HOT_CROSS_BUN = register("hot_cross_bun", props -> new Item(props.food(
+			new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).build())));
 
 	/** Treasure: from the caves off the Warren, and from the Easter Bunny in thanks for a carrot. */
 	public static final Item GOLDEN_EGG = register("golden_egg", props -> new Item(props.rarity(Rarity.RARE)

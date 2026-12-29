@@ -14,6 +14,8 @@ import dev.easter.factory.EggChuteBlock;
 import dev.easter.factory.EggHeapBlock;
 import dev.easter.factory.IngredientHopperBlock;
 import dev.easter.factory.MachineBlock;
+import dev.easter.gift.HollowEggBlock;
+import dev.easter.gift.HollowEggItem;
 import dev.easter.hunt.HuntSignBlock;
 import dev.easter.paint.HandPaintedEggBlock;
 import dev.easter.paint.HandPaintedEggItem;
@@ -97,6 +99,10 @@ public final class ModBlocks {
 	public static final Block EASTER_BASKET = block("easter_basket", EasterBasketBlock::new,
 			Properties.of().mapColor(MapColor.WOOD).strength(0.4f).sound(SoundType.BAMBOO_WOOD).noOcclusion().pushReaction(PushReaction.POPPED));
 
+	/** To hide something in and give to someone. */
+	public static final Block HOLLOW_EGG = block("hollow_egg", HollowEggBlock::new,
+			Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.3f).sound(SoundType.WOOL).noOcclusion().pushReaction(PushReaction.POPPED));
+
 	/** What players run an egg hunt from. */
 	public static final Block HUNT_SIGN = block("hunt_sign", HuntSignBlock::new,
 			Properties.of().mapColor(MapColor.COLOR_PINK).strength(1).sound(SoundType.CHERRY_WOOD).noOcclusion());
@@ -115,6 +121,7 @@ public final class ModBlocks {
 	private static final List<Item> TAB = new ArrayList<>();
 	static {
 		TAB.add(item("easter_basket", EASTER_BASKET));
+		TAB.add(item("hollow_egg", HOLLOW_EGG, (block, props) -> new HollowEggItem(block, props.stacksTo(16))));
 		TAB.add(item("hunt_sign", HUNT_SIGN));
 		TAB.add(item("egg_heap", EGG_HEAP));
 		TAB.add(item("painted_egg", PAINTED_EGG));
@@ -123,6 +130,7 @@ public final class ModBlocks {
 		TAB.add(item("egg_sketch", EGG_SKETCH));
 		TAB.add(ModItems.CHOCOLATE_BUCKET);
 		TAB.add(ModItems.GOLDEN_EGG);
+		TAB.add(ModItems.HOT_CROSS_BUN);
 		TAB.add(SUNSTONE_ITEM);
 		TAB.add(item("skystone", SKYSTONE));
 		TAB.add(item("cloudstone", CLOUDSTONE));

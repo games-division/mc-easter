@@ -262,6 +262,15 @@ out("assets/easter/models/item/hand_painted_egg.json", {"parent": "minecraft:blo
     "gui": {"rotation": [15, 0, 0], "scale": [1.4, 1.4, 1.4]}, "fixed": {"rotation": [0, 180, 0], "scale": [1.2, 1.2, 1.2]}, "ground": {"translation": [0, 3, 0], "scale": [0.6, 0.6, 0.6]},
     "thirdperson_righthand": {"rotation": [75, 0, 0], "translation": [0, 2, 0], "scale": [0.6, 0.6, 0.6]},
     "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.7, 0.7, 0.7]}}})
+# A hollow egg: drawn by the game, in its foil
+out("assets/easter/blockstates/hollow_egg.json", {"variants": {"": {"model": "easter:block/hidden_egg"}}})
+out("assets/easter/models/item/hollow_egg.json", {"parent": "minecraft:block/block", "gui_light": "side", "textures": {"particle": "minecraft:block/pink_concrete"}, "display": {
+    "gui": {"rotation": [20, 30, 0], "scale": [1, 1, 1]}, "fixed": {"rotation": [0, 180, 0], "scale": [0.9, 0.9, 0.9]}, "ground": {"translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
+    "thirdperson_righthand": {"rotation": [75, 0, 0], "translation": [0, 2.5, 0], "scale": [0.5, 0.5, 0.5]},
+    "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 2.5, 0], "scale": [0.36, 0.36, 0.36]}}})
+out("data/easter/recipe/hollow_egg.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" E ", "E E", " E "],
+    "key": {"E": [f"easter:{k}_chocolate_egg" for k in CHOCOLATE]}, "result": {"id": "easter:hollow_egg", "components": {"minecraft:dyed_color": FOILS[0]}}})
+out("data/easter/recipe/hollow_egg_foil.json", {"type": "minecraft:crafting_dye", "dye": "#minecraft:dyes", "result": {"id": "easter:hollow_egg"}, "target": "easter:hollow_egg"})
 out("assets/easter/blockstates/painted_egg.json", {"variants": {"": trial}})
 out("assets/easter/blockstates/egg_sketch.json", {"variants": {f"facing={d}": [{"model": f"easter:block/egg_sketch_{i}", **({"y": y} if y else {})} for i in range(4)]
                                                                 for d, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
@@ -335,6 +344,23 @@ png("assets/easter/textures/item/mini_egg.png", [[mini(x, y) for x in range(16)]
 out("assets/easter/models/item/mini_egg.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "easter:item/mini_egg"}})
 out("assets/easter/items/mini_egg.json", {"model": {"type": "minecraft:model", "model": "easter:item/mini_egg", "tints": [{"type": "minecraft:dye", "default": FOILS[1] - (1 << 24)}]}})
 
+# A hot cross bun: glazed, with sweet berries in it
+def bun(x, y):
+    dx, dy = x - 7.5, y - 8
+    r = math.hypot(dx / 6.9, dy / (5.4 if dy < 0 else 4.7))
+    if r >= 1:
+        return (0, 0, 0, 0)
+    if r < 0.93 and (6.5 < x < 8.5 or 6.5 < y < 8.5):
+        return (*rgb(0xFFF6DE, 0.86 if r > 0.8 or x == 8 and y > 8 or y == 8 and x > 8 else 1), 255)
+    if (x, y) in ((4, 5), (11, 5), (10, 10), (5, 11), (3, 9), (12, 9)):
+        return (*rgb(0x7A2130), 255)
+    return (*rgb(0xF0B565 if (x, y) in ((5, 4), (4, 6), (5, 5), (10, 4)) else 0x8C4A1C if r > 0.86 and dy > 0 else 0xA85F27 if r > 0.72 else 0xC97B35), 255)
+
+
+png("assets/easter/textures/item/hot_cross_bun.png", [[bun(x, y) for x in range(16)] for y in range(16)])
+out("data/easter/recipe/hot_cross_bun.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" S ", "WWW", " B "],
+    "key": {"S": "minecraft:sugar", "W": "minecraft:wheat", "B": "minecraft:sweet_berries"}, "result": {"id": "easter:hot_cross_bun", "count": 2}})
+
 # ---- treasure
 def golden(x, y):
     dx, dy = x - 7.5, y - 8.5
@@ -352,7 +378,7 @@ BUCKET = ["................", "................", "................", "....HHHHH
 BUCKET_COLOURS = {".": (0, 0, 0, 0), "H": (*rgb(0xE8E8E8), 255), "L": (*rgb(0xC4C4C4), 255), "M": (*rgb(0x9A9A9A), 255), "D": (*rgb(0x5E5E5E), 255),
                   "c": (*rgb(CHOCOLATE["milk"]), 255), "C": (*rgb(CHOCOLATE["milk"], 1.35), 255)}
 png("assets/easter/textures/item/chocolate_bucket.png", [[BUCKET_COLOURS[c] for c in row] for row in BUCKET])
-for name in ("golden_egg", "chocolate_bucket"):
+for name in ("golden_egg", "chocolate_bucket", "hot_cross_bun"):
     out(f"assets/easter/models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"easter:item/{name}"}})
     out(f"assets/easter/items/{name}.json", {"model": {"type": "minecraft:model", "model": f"easter:item/{name}"}})
 
@@ -403,15 +429,15 @@ ITEMS = {"sunstone": "Sunstone", "skystone": "Skystone", "cloudstone": "Cloudsto
          "foil_wrapper": "Foil Wrapper", "paddle": "Chocolate Paddle", "milk_chocolate": "Melted Milk Chocolate",
          "dark_chocolate": "Melted Dark Chocolate", "white_chocolate": "Melted White Chocolate",
          "easter_basket": "Easter Basket", "hunt_sign": "Egg Hunt Sign", "egg_heap": "Heap of Easter Eggs",
-         "painted_egg": "Painted Egg", "hand_painted_egg": "Hand-painted Egg", "paint_jars": "Paint Jars", "egg_sketch": "Egg Design"}
+         "painted_egg": "Painted Egg", "hand_painted_egg": "Hand-painted Egg", "paint_jars": "Paint Jars", "egg_sketch": "Egg Design", "hollow_egg": "Large Hollow Egg"}
 for name in ITEMS:
-    painted = name == "hand_painted_egg"
-    out(f"assets/easter/items/{name}.json", {"model": {"type": "minecraft:special", "base": f"easter:item/{name}", "model": {"type": f"easter:{name}"}} if painted
+    keeps = {"hand_painted_egg": ["easter:egg_art"], "hollow_egg": ["easter:egg_gift", "minecraft:dyed_color"]}.get(name)
+    out(f"assets/easter/items/{name}.json", {"model": {"type": "minecraft:special", "base": f"easter:item/{name}", "model": {"type": f"easter:{name}"}} if keeps
         else {"type": "minecraft:model", "model": f"easter:block/{name}"}})
     out(f"data/easter/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [{
-        "condition": {"type": "minecraft:survives_explosion"},
+        **({} if name == "hollow_egg" else {"condition": {"type": "minecraft:survives_explosion"}}),  # what's inside is never lost
         "entries": [{"type": "minecraft:item", "name": f"easter:{name}", **({"modifier": {
-            "type": "minecraft:copy_components", "include": ["easter:egg_art", "minecraft:custom_name"], "source": "block_entity"}} if painted else {})}], "rolls": 1}]})
+            "type": "minecraft:copy_components", "include": [*keeps, "minecraft:custom_name"], "source": "block_entity"}} if keeps else {})}], "rolls": 1}]})
 out("assets/easter/lang/en_us.json", {
     "itemGroup.easter": "Easter",
     **{f"block.easter.{k}": v for k, v in ITEMS.items()},
@@ -467,6 +493,15 @@ out("assets/easter/lang/en_us.json", {
     "screen.easter.paint.clear": "Clean egg",
     "screen.easter.paint.later": "Finish later",
     "screen.easter.paint.done": "Done",
+    "item.easter.hot_cross_bun": "Hot Cross Bun",
+    "item.easter.hollow_egg.empty": "Put it down, then click it with something to hide inside",
+    "item.easter.hollow_egg.full": "There's something inside!",
+    "item.easter.hollow_egg.from": "From %s",
+    "message.easter.gift.how": "It's empty. Click it with something to hide that inside",
+    "message.easter.gift.no": "That won't go in an egg",
+    "message.easter.gift.hidden": "Hidden! Break the egg to pick it up, then give it to someone",
+    "message.easter.gift.from": "A present from %s. Happy Easter!",
+    "message.easter.bun": "Hot cross buns on Good Friday! Twice as filling today",
     "message.easter.fish": "Good Friday fish! Twice as filling today",
     "item.easter.golden_egg": "Golden Easter Egg",
     "message.easter.basket.filled": "The Easter Bunny has filled your basket!",

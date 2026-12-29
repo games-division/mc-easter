@@ -3,6 +3,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 package dev.easter.calendar;
 
+import dev.easter.registry.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
@@ -10,16 +11,17 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 
-/** Good Friday's fish (DESIGN section 6). */
+/** Good Friday's fish and hot cross buns (DESIGN sections 4 and 6). */
 public final class GoodFriday {
 	private GoodFriday() {}
 
-	/** How filling this is today: twice as much if it's fish and it's Good Friday. The server decides, and tells the player's game. */
+	/** How filling this is today: twice as much if it's fish or a hot cross bun, and it's Good Friday. The server decides, and tells the player's game. */
 	public static FoodProperties filling(FoodProperties food, ItemStack stack, LivingEntity eater) {
-		if (!(eater instanceof ServerPlayer player) || EasterDate.day() != EasterDate.Day.FRIDAY || !stack.is(ItemTags.FISHES)) {
+		boolean bun = stack.is(ModItems.HOT_CROSS_BUN);
+		if (!(eater instanceof ServerPlayer player) || EasterDate.day() != EasterDate.Day.FRIDAY || !bun && !stack.is(ItemTags.FISHES)) {
 			return food;
 		}
-		player.sendOverlayMessage(Component.translatable("message.easter.fish"));
+		player.sendOverlayMessage(Component.translatable(bun ? "message.easter.bun" : "message.easter.fish"));
 		return twice(food);
 	}
 

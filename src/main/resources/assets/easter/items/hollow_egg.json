@@ -1,0 +1,9 @@
+{
+	"model": {
+		"type": "minecraft:special",
+		"base": "easter:item/hollow_egg",
+		"model": {
+			"type": "easter:hollow_egg"
+		}
+	}
+}

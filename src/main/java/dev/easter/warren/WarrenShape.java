@@ -3,7 +3,11 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 package dev.easter.warren;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -84,8 +88,9 @@ public final class WarrenShape {
 	private static final int[][] RABBITS = {{-88, -32, 0, 1}, {-67, -35, 0, 1}, {-45, -36, 0, 1}, {-24, -35, 0, 1}, {-42, 40, 0, -1},
 			{-84, 39, 0, -1}, {-103, -1, 1, 0}, {-88, 110, 0, -1}, {-66, 110, 0, -1}};
 
-	/** A small cave with treasure in it: a passage from its mouth, then a round room of this radius. {@code level}: the highest block of its floor. */
-	public record Cave(int kind, double mouthX, double mouthZ, int x, int z, double r, int level) {
+	/** A small cave with treasure in it: a passage from its mouth, then a round room of this radius. {@code level}: the highest
+	 * block of its floor. {@code fall}: 1 if it's behind the waterfall, 2 behind the chocolate falls, or 0. */
+	public record Cave(int kind, int fall, double mouthX, double mouthZ, int x, int z, double r, int level) {
 		/** How far this is from the passage. */
 		double offPassage(double px, double pz) {
 			double dx = x - mouthX, dz = z - mouthZ, t = ((px - mouthX) * dx + (pz - mouthZ) * dz) / (dx * dx + dz * dz);
@@ -99,10 +104,6 @@ public final class WarrenShape {
 	}
 
 	private static final double PASSAGE = 1.7;
-	/** Mouth, middle and radius: three off the cavern and three off the store. The first of each is behind the waterfall. */
-	private static final double[][] CAVES = {{-70, 34, -70, 44, 5.4}, {-70, -45, -70, -62, 6}, {-103, -28, -110, -42, 5.5},
-			{-43, 91, -35, 91, 5.2}, {-47, 104, -34, 111, 5.5}, {-46, 73, -33, 67, 5.2}};
-
 	public record Tree(int x, int z, int trunk, double r, int kind) {}
 
 	final long seed;
@@ -127,11 +128,7 @@ public final class WarrenShape {
 		gateFeet = floor + 1 + GALLERY;
 		gateZ = (int) Math.round(path.stream().filter(p -> p.s > arrives - 10).min((a, b) -> Double.compare(Math.abs(a.x - GATE - 1), Math.abs(b.x - GATE - 1))).orElseThrow().z);
 		Random random = new Random(seed ^ 0x9E3779B97F4A7C15L);
-		for (int i = 0; i < CAVES.length; i++) {
-			double[] c = CAVES[i];
-			boolean fall = i % 3 == 0;
-			caves.add(new Cave(i, c[0], c[1], (int) c[2], (int) c[3], c[4], fall ? floor : (int) Math.round(lie(c[0], c[1]))));
-		}
+		dig(new Random(seed ^ 0x5DEECE66DL));
 		for (int[] p : RABBITS) {
 			double x = p[0] + random.nextInt(3) - 1, z = p[1] + random.nextInt(3) - 1;
 			Pillar rabbit = new Pillar(x, z, p[2], p[3], (int) Math.round(ground(x, z)), (int) Math.round(roof(x, z)));
@@ -147,10 +144,144 @@ public final class WarrenShape {
 			boolean view = x > -30 && Math.abs(z) < 20;
 			if (main(x, z) < 0.88 && !factory && !view && offPath(x, z) > 5 && water(x, z) < -2 && !fallRock(x, z, 5) && roof(x, z) - ground(x, z) > trunk + 8
 					&& pillars.stream().allMatch(p -> Math.hypot(p.x - x, p.z - z) > 13)
+					&& caves.stream().allMatch(c -> c.offPassage(x, z) > 6)
 					&& trees.stream().allMatch(t -> Math.hypot(t.x - x, t.z - z) > 6)) {
 				trees.add(new Tree(x, z, trunk, r, kind));
 			}
 		}
+	}
+
+	// ---- the small caves
+
+	/** The looks a cave can have: see WarrenPiece.furnish. */
+	private static final int GOLD = 0, CELLAR = 3;
+
+	/**
+	 * Digs the small caves: anywhere in the walls there's room, so that no two Warrens have them in the same places.
+	 * Four to six off the cavern and two or three off the store where they'll fit, and perhaps one behind each fall.
+	 */
+	private void dig(Random random) {
+		List<Integer> looks = new ArrayList<>();
+		for (int i = 0; i < 2; i++) {
+			List<Integer> all = new ArrayList<>(List.of(0, 1, 2, 3, 4, 5));
+			Collections.shuffle(all, random);
+			looks.addAll(all);
+		}
+		if (random.nextBoolean()) {
+			caves.add(new Cave(GOLD, 1, POND_X, FALL_Z, POND_X, FALL_Z + 10, 5.4, floor));
+			looks.remove((Integer) GOLD);
+		}
+		if (random.nextBoolean()) {
+			caves.add(new Cave(CELLAR, 2, POUR_X + 1, POUR_Z, POUR_X + 9, POUR_Z, 5.2, floor));
+			looks.remove((Integer) CELLAR);
+		}
+		int before = caves.size(), first = 4 + random.nextInt(3), second = 2 + random.nextInt(2);
+		for (int i = 0; i < 700 && caves.size() < before + first; i++) {
+			tryCave(random, looks, false);
+		}
+		before = caves.size();
+		for (int i = 0; i < 700 && caves.size() < before + second; i++) {
+			tryCave(random, looks, true);
+		}
+	}
+
+	/** Picks a place in the wall and digs a cave there if it's clear of everything else and can be walked to. */
+	private void tryCave(Random random, List<Integer> looks, boolean store) {
+		double way = random.nextDouble() * 2 * Math.PI, ux = Math.cos(way), uz = Math.sin(way), wall = 0, mouth = 0;
+		int midX = store ? STORE_X : MIDDLE, midZ = store ? STORE_Z : 0;
+		for (double t = 10; t < 75 && wall == 0; t += 0.5) {
+			double edge = store ? store(midX + ux * t, midZ + uz * t) : main(midX + ux * t, midZ + uz * t);
+			if (edge < 0.9) {
+				mouth = t;
+			} else if (edge >= 1) {
+				wall = t;
+			}
+		}
+		double mx = midX + ux * mouth, mz = midZ + uz * mouth, r = 4.7 + random.nextDouble() * 1.4;
+		double turn = way + (random.nextDouble() * 2 - 1) * 0.9, far = wall - mouth + 4 + r + random.nextDouble() * 8;
+		int x = (int) Math.round(mx + Math.cos(turn) * far), z = (int) Math.round(mz + Math.sin(turn) * far);
+		Cave cave = new Cave(looks.getFirst(), 0, mx, mz, x, z, r, (int) Math.round(lie(mx, mz)));
+		if (wall == 0 || !clear(cave)) {
+			return;
+		}
+		caves.add(cave);
+		if (canWalk(cave)) {
+			looks.removeFirst();
+		} else {
+			caves.removeLast();
+		}
+	}
+
+	private boolean clear(Cave c) {
+		double mx = c.mouthX, mz = c.mouthZ;
+		if (c.x - c.r < 7 - REACH || c.x + c.r > REACH - 6 || Math.abs(c.z) + c.r > REACH - 3 || water(mx, mz) > -9 || chocolate(mx, mz) > -9 || offFactory(mx, mz) < 8
+				|| fallRock(mx, mz, 7) || Math.abs(mz - POUR_Z) < 11 && mx > POUR_X - 9 || mx > GATE - 5) {
+			return false;
+		}
+		for (int k = 0; k < 32; k++) { // rock all round the room, and between it and the falls' own rock
+			double a = k * Math.PI / 16, px = c.x + Math.cos(a) * (c.r + 2.5), pz = c.z + Math.sin(a) * (c.r + 2.5);
+			if (edge(px, pz) < 1 || offFactory(px, pz) < 3 || fallRock(px, pz, 3) || Math.abs(pz - POUR_Z) < 9 && px > POUR_X - 2 && px < POUR_X + 18) {
+				return false;
+			}
+		}
+		for (int[] rabbit : RABBITS) {
+			if (c.offPassage(rabbit[0], rabbit[1]) < 8) {
+				return false;
+			}
+		}
+		for (Sample p : path) {
+			double off = Math.min(c.offPassage(p.x, p.z), c.offMiddle(p.x, p.z) - c.r);
+			if (off < (p.s < arrives ? 7 : 11) && p.y < c.level + c.r + 13) {
+				return false;
+			}
+		}
+		for (Cave o : caves) {
+			if (Math.hypot(o.x - c.x, o.z - c.z) < o.r + c.r + 5 || Math.hypot(o.mouthX - mx, o.mouthZ - mz) < 18) {
+				return false;
+			}
+			for (int k = 0; k <= 8; k++) {
+				double t = k / 8.0;
+				if (o.offPassage(mx + (c.x - mx) * t, mz + (c.z - mz) * t) < 12 || c.offPassage(o.mouthX + (o.x - o.mouthX) * t, o.mouthZ + (o.z - o.mouthZ) * t) < 12) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** Whether there's a way from its mouth to the open floor, within 26 blocks and round the stone rabbits, with nothing steeper than a block at a time. */
+	private boolean canWalk(Cave c) {
+		int x = (int) Math.round(c.mouthX), z = (int) Math.round(c.mouthZ);
+		Map<Long, Integer> been = new HashMap<>(); // and how high the ground is
+		Deque<int[]> todo = new ArrayDeque<>();
+		todo.add(new int[] {x, z});
+		been.put((long) x << 32 | z & 0xFFFFFFFFL, (int) Math.round(ground(x, z)));
+		while (!todo.isEmpty()) {
+			int[] at = todo.poll();
+			int from = been.get((long) at[0] << 32 | at[1] & 0xFFFFFFFFL);
+			if (from <= floor + 1 && edge(at[0], at[1]) < 0.72) {
+				return true;
+			}
+			for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+				int nx = at[0] + d[0], nz = at[1] + d[1];
+				long key = (long) nx << 32 | nz & 0xFFFFFFFFL;
+				if (been.containsKey(key) || Math.abs(nx - x) > 26 || Math.abs(nz - z) > 26 || edge(nx, nz) > 0.95 || cliff(nx, floor + 3, nz)
+						|| Arrays.stream(RABBITS).anyMatch(p -> Math.hypot(p[0] - nx, p[1] - nz) < 7)) {
+					continue;
+				}
+				int to = (int) Math.round(ground(nx, nz));
+				if (Math.abs(to - from) <= 1) {
+					been.put(key, to);
+					todo.add(new int[] {nx, nz});
+				}
+			}
+		}
+		return false;
+	}
+
+	/** How far this is from the way in to the nearest cave that isn't behind a fall. */
+	double offMouth(double x, double z) {
+		return caves.stream().filter(c -> c.fall == 0).mapToDouble(c -> Math.hypot(c.mouthX - x, c.mouthZ - z)).min().orElse(99);
 	}
 
 	// ---- the path
@@ -366,7 +497,7 @@ public final class WarrenShape {
 	/** The cave this column is in and only in, outside the big caverns, or null. */
 	public Cave cave(int x, int z) {
 		for (Cave c : caves) {
-			if (caveTop(c, x, z) > Integer.MIN_VALUE && (edge(x, z) >= 1 || c.kind % 3 == 0)) {
+			if (caveTop(c, x, z) > Integer.MIN_VALUE && (edge(x, z) >= 1 || c.fall > 0)) {
 				return c;
 			}
 		}
@@ -458,16 +589,18 @@ public final class WarrenShape {
 		return y <= floor + POUR_HIGH - (channel ? 1 : 0) + (x > POUR_X || Math.abs(z - POUR_Z) > 1 ? 2 : 0);
 	}
 
-	/** Whether the rock behind one of the falls fills this block. There's a cave in each. */
+	/** Whether the rock behind one of the falls fills this block. There may be a cave in each. */
 	boolean cliff(int x, int y, int z) {
 		return gate(x, y, z) > 0 || (rock(x, y, z) || pourRock(x, y, z) || shell(x, y, z)) && !inCave(x, y, z);
 	}
 
 	/** Rock right round the caves behind the falls, which would stick out at the sides. */
 	private boolean shell(int x, int y, int z) {
-		for (int i = 0; i < caves.size(); i += 3) {
-			Cave c = caves.get(i);
-			boolean behind = i == 0 ? z > FALL_Z : x > POUR_X;
+		for (Cave c : caves) {
+			if (c.fall == 0) {
+				continue;
+			}
+			boolean behind = c.fall == 1 ? z > FALL_Z : x > POUR_X;
 			double far = c.offMiddle(x, z), thick = c.r + 2.6 + noise(x / 3.0 + z / 3.0, y / 3.0, 37);
 			if (behind && far < thick && y <= c.level + 4 + (c.r + 1) * Math.sqrt(1 - far * far / (thick * thick))) {
 				return true;

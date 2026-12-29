@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" S ",
+		"WWW",
+		" B "
+	],
+	"key": {
+		"S": "minecraft:sugar",
+		"W": "minecraft:wheat",
+		"B": "minecraft:sweet_berries"
+	},
+	"result": {
+		"id": "easter:hot_cross_bun",
+		"count": 2
+	}
+}

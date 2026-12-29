@@ -383,7 +383,7 @@ public final class FactoryPlan {
 
 	/** Downstairs. */
 	private void home() {
-		rug(1, DyeColor.PINK, DyeColor.WHITE);
+		rug(1, 0, DyeColor.PINK, DyeColor.WHITE);
 		BlockState bed = Blocks.BED.pink().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
 		house(-3, 1, 0, bed.setValue(BlockStateProperties.BED_PART, BedPart.FOOT));
 		house(-3, 1, -1, bed.setValue(BlockStateProperties.BED_PART, BedPart.HEAD));
@@ -397,44 +397,61 @@ public final class FactoryPlan {
 		house(-3, 2, 2, ModBlocks.EASTER_BASKET);
 	}
 
-	private void rug(int y, DyeColor one, DyeColor other) {
+	private void rug(int y, int middle, DyeColor one, DyeColor other) {
 		for (int dx = -1; dx <= 1; dx++) {
 			for (int dz = -1; dz <= 1; dz++) {
-				house(dx, y, dz, Blocks.CARPET.pick((dx + dz) % 2 == 0 ? one : other));
+				house(dx, y, middle + dz, Blocks.CARPET.pick((dx + dz) % 2 == 0 ? one : other));
 			}
 		}
 	}
 
-	/** Up the east side, with books under them, and the floor of the room above. */
+	/**
+	 * Up the east side to a landing in the corner, then west along the back and out into the middle of the studio, two
+	 * wide all the way. Books under the first flight, and the floor of the room above.
+	 */
 	private void stairs() {
 		for (int dx = -6; dx <= 6; dx++) {
 			for (int dz = -6; dz <= 6; dz++) {
-				boolean well = dx == 3 && dz >= -2 && dz <= 0;
+				boolean well = dx >= 0 && (dz == -2 || dz == -3);
 				if (indoors(dx, UPSTAIRS, dz) && !well) {
 					house(dx, UPSTAIRS, dz, Blocks.CHERRY_PLANKS);
 				}
 			}
 		}
-		for (int y = 1; y <= UPSTAIRS; y++) {
-			int dz = 3 - y;
-			house(3, y, dz, Blocks.CHERRY_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH));
-			for (int under = 1; under < y && under < UPSTAIRS - 1; under++) {
-				if (indoors(3, under, dz)) {
-					house(3, under, dz, under <= 2 ? Blocks.BOOKSHELF : Blocks.CHERRY_PLANKS);
+		BlockState step = Blocks.CHERRY_STAIRS.defaultBlockState();
+		for (int dx = 3; dx <= 6; dx++) {
+			for (int dz = -3; dz <= 1; dz++) {
+				int y = Math.min(3, 2 - dz);
+				for (int under = 1; under < y; under++) {
+					if (indoors(dx, under, dz)) {
+						house(dx, under, dz, Blocks.BOOKSHELF);
+					}
+				}
+				if (indoors(dx, y, dz)) {
+					house(dx, y, dz, dz >= -1 ? step.setValue(StairBlock.FACING, Direction.NORTH) : Blocks.CHERRY_PLANKS.defaultBlockState());
 				}
 			}
-			if (dz <= 0 && dz >= -2) {
-				house(2, UPSTAIRS + 1, dz, Blocks.CHERRY_FENCE);
+		}
+		house(2, 1, 1, Blocks.CHERRY_SLAB); // so you can get on from the room as well
+		for (int up = 0; up < 3; up++) {
+			for (int dz = -3; dz <= -2; dz++) {
+				house(2 - up, 4 + up, dz, step.setValue(StairBlock.FACING, Direction.WEST));
 			}
 		}
-		house(3, UPSTAIRS + 1, 1, Blocks.CHERRY_FENCE);
-		house(2, UPSTAIRS + 1, 1, Blocks.CHERRY_FENCE);
+		// Rails: beside the second flight, and round the stairwell upstairs.
+		house(2, 5, -1, Blocks.CHERRY_FENCE);
+		house(2, 4, -1, Blocks.CHERRY_FENCE);
+		for (int dx = 0; dx <= 6; dx++) {
+			if (indoors(dx, UPSTAIRS + 1, -1)) {
+				house(dx, UPSTAIRS + 1, -1, Blocks.CHERRY_FENCE);
+			}
+		}
 	}
 
 	/** Upstairs, where he thinks up next year's eggs: a desk at the window, paints, a reading stand, books, and drawings on the walls. */
 	private void studio() {
 		int y = UPSTAIRS + 1;
-		rug(y, DyeColor.YELLOW, DyeColor.WHITE);
+		rug(y, 1, DyeColor.YELLOW, DyeColor.WHITE);
 		// The desk, two deep, with paper where he works.
 		BlockState top = Blocks.CHERRY_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP);
 		for (int dx = -2; dx <= 2; dx++) {
@@ -456,9 +473,14 @@ public final class FactoryPlan {
 			house(-5, y + 1, dz, ModBlocks.PAINTED_EGG);
 		}
 		// Books right across the back, and his other tables.
-		for (int dx = -3; dx <= 3; dx++) {
-			int dz = Math.abs(dx) <= 1 ? -5 : -4;
-			if (dx < 3) { // the stairs come up at the end
+		for (int dx = -3; dx <= 4; dx++) {
+			int dz = -4; // beside the stairs, so there's no way to fall in from there
+			for (int up = 0; up < 2; up++) {
+				if (indoors(dx, y + up, dz - 1)) {
+					house(dx, y + up, dz - 1, Blocks.CHERRY_PLANKS);
+				}
+			}
+			if (indoors(dx, y + 1, dz)) {
 				house(dx, y, dz, dx == 0 ? Blocks.CHISELED_BOOKSHELF.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH) : Blocks.BOOKSHELF.defaultBlockState());
 				house(dx, y + 1, dz, dx == -2 ? ModBlocks.PAINT_JARS : dx == 2 ? ModBlocks.PAINTED_EGG : Blocks.BOOKSHELF);
 			}

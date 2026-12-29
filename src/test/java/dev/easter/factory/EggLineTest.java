@@ -52,4 +52,21 @@ class EggLineTest {
 		assertTrue(EggLine.pour(0.78)[0] == 0 && EggLine.pour(0.78)[1] < 0.9, "the last of it");
 		assertTrue(EggLine.fill(0.2) == 0 && EggLine.fill(0.5) == 0.5 && EggLine.fill(0.8) == 1);
 	}
+
+	/** The press is right over the mould whenever it's low, is down as the egg's made, and never jumps. */
+	@Test
+	void thePressFollowsTheMould() {
+		for (int gap : new int[] {2, 3, 4}) {
+			double[] last = EggLine.press(0, 3, gap);
+			for (double time = 0; time < 200; time += 0.25) {
+				double[] press = EggLine.press(time, 3, gap);
+				double on = EggLine.on(time, 3, gap);
+				assertTrue(press[1] == 0 || Math.abs(press[0] - (on - 0.5)) < 1e-9, "time " + time);
+				assertTrue(Math.abs(press[0] - last[0]) < 0.07 && Math.abs(press[1] - last[1]) < 0.1, "time " + time);
+				assertTrue(Math.abs(on - 0.5) > 0.1 || press[1] == 1, "time " + time);
+				last = press;
+			}
+		}
+		assertEquals(0, EggLine.press(77, 3, 0)[1]);
+	}
 }

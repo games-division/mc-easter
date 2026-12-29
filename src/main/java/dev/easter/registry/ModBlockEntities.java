@@ -9,6 +9,7 @@ import dev.easter.bunny.HiddenEggBlockEntity;
 import dev.easter.factory.EggChuteBlockEntity;
 import dev.easter.factory.FactoryBlockEntity;
 import dev.easter.factory.IngredientHopperBlockEntity;
+import dev.easter.gift.HollowEggBlockEntity;
 import dev.easter.hunt.HuntSignBlockEntity;
 import dev.easter.paint.HandPaintedEggBlockEntity;
 import java.util.Set;
@@ -38,6 +39,9 @@ public final class ModBlockEntities {
 
 	public static final BlockEntityType<HandPaintedEggBlockEntity> HAND_PAINTED_EGG = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			Easter.id("hand_painted_egg"), new BlockEntityType<>(HandPaintedEggBlockEntity::new, Set.of(ModBlocks.HAND_PAINTED_EGG)));
+
+	public static final BlockEntityType<HollowEggBlockEntity> HOLLOW_EGG = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			Easter.id("hollow_egg"), new BlockEntityType<>(HollowEggBlockEntity::new, Set.of(ModBlocks.HOLLOW_EGG)));
 
 	public static void init() {}
 }
