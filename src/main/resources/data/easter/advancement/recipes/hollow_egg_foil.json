@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "easter:hollow_egg_foil"
+			}
+		},
+		"has_hollow_egg": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "easter:hollow_egg"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_hollow_egg"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"easter:hollow_egg_foil"
+		]
+	}
+}

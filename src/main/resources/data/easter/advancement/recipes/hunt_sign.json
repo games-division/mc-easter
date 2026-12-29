@@ -1,0 +1,54 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "easter:hunt_sign"
+			}
+		},
+		"has_planks": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "#minecraft:planks"
+					}
+				]
+			}
+		},
+		"has_eggs": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "#minecraft:eggs"
+					}
+				]
+			}
+		},
+		"has_stick": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "minecraft:stick"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_planks",
+			"has_eggs",
+			"has_stick"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"easter:hunt_sign"
+		]
+	}
+}

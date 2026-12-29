@@ -12,6 +12,17 @@ def out(path, data):
         f.write("\n")
 
 
+def recipe(name, r):
+    """A recipe, and what puts it in the recipe book (which shows only unlocked ones): having any one ingredient, or for dyeing, the item to dye."""
+    out(f"data/easter/recipe/{name}.json", r)
+    wanted = [r["target"]] if "target" in r else r.get("ingredients") or r["key"].values()
+    wanted = dict.fromkeys(i for w in wanted for i in (w if isinstance(w, list) else [w]))
+    criteria = {"has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipes": f"easter:{name}"}}}
+    criteria |= {"has_" + w.split(":")[1]: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": w}]}} for w in wanted}
+    out(f"data/easter/advancement/recipes/{name}.json", {"parent": "minecraft:recipes/root", "criteria": criteria,
+        "requirements": [list(criteria)], "rewards": {"recipes": [f"easter:{name}"]}})
+
+
 def png(path, px):
     path = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -197,7 +208,7 @@ out("assets/easter/blockstates/egg_heap.json", {"variants": {"": heaps}})
 model("egg_heap", {**FOIL_TEXTURES, "particle": "#0"}, [b for k, (x, y, z) in enumerate(HEAP) for b in foil_egg(x, y, z, k)])
 model("easter_basket", {**WICKER, "particle": "#wicker"}, basket(6))
 out("assets/easter/blockstates/easter_basket.json", {"variants": {"": {"model": "easter:block/easter_basket"}}})
-out("data/easter/recipe/easter_basket.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" S ", "W W", "WWW"],
+recipe("easter_basket", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" S ", "W W", "WWW"],
     "key": {"S": "minecraft:stick", "W": "minecraft:wheat"}, "result": {"id": "easter:easter_basket"}})
 
 
@@ -220,7 +231,7 @@ model("hunt_sign", {"paper": "easter:block/hunt_sign", "wood": "minecraft:block/
     *[box([8 - r, a, 9], [8 + r, b, 9.3], {"texture": "#egg", "uv": [8 - r, 16 - b, 8 + r, 16 - a]}) for r, a, b in ((2, 5, 6), (3, 6, 11), (2.2, 11, 13), (1.2, 13, 14))],
     *EAR])
 facing("hunt_sign")
-out("data/easter/recipe/hunt_sign.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PPP", "PEP", "S S"],
+recipe("hunt_sign", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PPP", "PEP", "S S"],
     "key": {"P": "#minecraft:planks", "E": "#minecraft:eggs", "S": "minecraft:stick"}, "result": {"id": "easter:hunt_sign"}})
 out("data/easter/tags/block/hides_eggs.json", {"values": ["#minecraft:small_flowers", *[f"minecraft:{p}" for p in (
     "short_grass", "fern", "dead_bush", "bush", "firefly_bush", "short_dry_grass", "tall_dry_grass", "leaf_litter", "pink_petals", "wildflowers")]]})
@@ -268,9 +279,9 @@ out("assets/easter/models/item/hollow_egg.json", {"parent": "minecraft:block/blo
     "gui": {"rotation": [20, 30, 0], "scale": [1, 1, 1]}, "fixed": {"rotation": [0, 180, 0], "scale": [0.9, 0.9, 0.9]}, "ground": {"translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
     "thirdperson_righthand": {"rotation": [75, 0, 0], "translation": [0, 2.5, 0], "scale": [0.5, 0.5, 0.5]},
     "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 2.5, 0], "scale": [0.36, 0.36, 0.36]}}})
-out("data/easter/recipe/hollow_egg.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" E ", "E E", " E "],
+recipe("hollow_egg", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" E ", "E E", " E "],
     "key": {"E": [f"easter:{k}_chocolate_egg" for k in CHOCOLATE]}, "result": {"id": "easter:hollow_egg", "components": {"minecraft:dyed_color": FOILS[0]}}})
-out("data/easter/recipe/hollow_egg_foil.json", {"type": "minecraft:crafting_dye", "dye": "#minecraft:dyes", "result": {"id": "easter:hollow_egg"}, "target": "easter:hollow_egg"})
+recipe("hollow_egg_foil", {"type": "minecraft:crafting_dye", "dye": "#minecraft:dyes", "result": {"id": "easter:hollow_egg"}, "target": "easter:hollow_egg"})
 out("assets/easter/blockstates/painted_egg.json", {"variants": {"": trial}})
 out("assets/easter/blockstates/egg_sketch.json", {"variants": {f"facing={d}": [{"model": f"easter:block/egg_sketch_{i}", **({"y": y} if y else {})} for i in range(4)]
                                                                 for d, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
@@ -289,9 +300,9 @@ out("assets/easter/blockstates/paint_jars.json", {"variants": {"": [{"model": "e
 for name, tex in (("painted_egg", 0), ("egg_sketch", 1)):
     out(f"assets/easter/models/block/{name}.json", {"parent": f"easter:block/{name}_{tex}"})
 DYES = [f"minecraft:{c}_dye" for c in PAINTS]
-out("data/easter/recipe/paint_jars.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [*DYES, "minecraft:glass_bottle"], "result": {"id": "easter:paint_jars"}})
-out("data/easter/recipe/painted_egg.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["#minecraft:eggs", *DYES[:3]], "result": {"id": "easter:painted_egg"}})
-out("data/easter/recipe/egg_sketch.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["minecraft:paper", *DYES[:2]], "result": {"id": "easter:egg_sketch", "count": 2}})
+recipe("paint_jars", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [*DYES, "minecraft:glass_bottle"], "result": {"id": "easter:paint_jars"}})
+recipe("painted_egg", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["#minecraft:eggs", *DYES[:3]], "result": {"id": "easter:painted_egg"}})
+recipe("egg_sketch", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["minecraft:paper", *DYES[:2]], "result": {"id": "easter:egg_sketch", "count": 2}})
 
 
 def egg(kind):
@@ -326,7 +337,7 @@ for kind in CHOCOLATE:
     wrap, needs = HAND[kind]
     out(f"assets/easter/items/{kind}_chocolate_egg.json", {"model": {"type": "minecraft:model", "model": f"easter:item/{kind}_chocolate_egg",
         "tints": [{"type": "minecraft:dye", "default": FOILS[wrap] - (1 << 24)}]}})
-    out(f"data/easter/recipe/{kind}_chocolate_egg.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+    recipe(f"{kind}_chocolate_egg", {"type": "minecraft:crafting_shapeless", "category": "misc",
         "ingredients": [i for i, n in needs.items() for _ in range(n)],
         "result": {"id": f"easter:{kind}_chocolate_egg", "count": 4, "components": {"minecraft:dyed_color": FOILS[wrap]}}})
 
@@ -358,7 +369,7 @@ def bun(x, y):
 
 
 png("assets/easter/textures/item/hot_cross_bun.png", [[bun(x, y) for x in range(16)] for y in range(16)])
-out("data/easter/recipe/hot_cross_bun.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" S ", "WWW", " B "],
+recipe("hot_cross_bun", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" S ", "WWW", " B "],
     "key": {"S": "minecraft:sugar", "W": "minecraft:wheat", "B": "minecraft:sweet_berries"}, "result": {"id": "easter:hot_cross_bun", "count": 2}})
 
 # ---- treasure

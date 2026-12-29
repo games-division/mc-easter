@@ -1,0 +1,54 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "easter:hollow_egg"
+			}
+		},
+		"has_milk_chocolate_egg": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "easter:milk_chocolate_egg"
+					}
+				]
+			}
+		},
+		"has_dark_chocolate_egg": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "easter:dark_chocolate_egg"
+					}
+				]
+			}
+		},
+		"has_white_chocolate_egg": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "easter:white_chocolate_egg"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_milk_chocolate_egg",
+			"has_dark_chocolate_egg",
+			"has_white_chocolate_egg"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"easter:hollow_egg"
+		]
+	}
+}

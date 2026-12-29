@@ -321,3 +321,8 @@ Owner: "The side cave with the treasure appears to always be in the same spot, a
 - **Stairs:** two wide, up the east side to a landing in the corner, then west along the back and out into the middle of the studio. A slab at the bottom, so you can get on from the room too. The bookshelves line the stairwell.
 - **The Bunny's range** is 40 (was 16), or he can't plan a walk that long and climbs the wall instead.
 - **Press** (`EggLine.press`): a bell that goes along with each mould, comes down over it to the belt, and lifts off an egg. The packing shed's press does the same over the baskets. Drawn, so it works in Warrens already made; the caves and stairs are only in Warrens made from 0.11.0 on.
+
+### Next version: recipes in the recipe book (2026-12-29)
+
+- The recipe book shows only recipes a player has unlocked, and nothing unlocked ours, so searching it found none of them. Each recipe now has an unlock (`data/easter/advancement/recipes`): having any one of its ingredients, or for a hollow egg's foil, the egg.
+- `recipe` in `tools/build_data.py` writes both files. `RecipeBookTest` checks that every recipe has its unlock.
