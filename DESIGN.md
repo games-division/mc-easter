@@ -1,8 +1,8 @@
-# Easter mod: design (draft)
+# Easter Burrow: design
 
-Working name: **Easter mod**, id `easter` (**proposed**: the id is permanent once there are worlds with it; the public name can be chosen later, as it was for Christmas Eaves). A separate Fabric mod, not an add-on: Christmas Eaves isn't needed to play it. Licence: MPL-2.0.
+Name: **Easter Burrow** (**owner**, 2026-12-29: "Let's go with Easter Burrow"; it was called the Easter mod until 0.11.0). The id stays `easter`, as worlds already use it. A separate Fabric mod, not an add-on: Christmas Eaves isn't needed to play it. Licence: MPL-2.0.
 
-Status: 0.2.0 has the Warren (section 4) with its sky and working egg factory, the first chocolate eggs, and the calendar. See section 12.
+Status: 0.11.1, an alpha. Section 12 says what's built.
 
 Status key: **owner** = the owner's call, with the date; **proposed** = waiting for the owner; **open** = still to decide.
 
@@ -322,7 +322,8 @@ Owner: "The side cave with the treasure appears to always be in the same spot, a
 - **The Bunny's range** is 40 (was 16), or he can't plan a walk that long and climbs the wall instead.
 - **Press** (`EggLine.press`): a bell that goes along with each mould, comes down over it to the belt, and lifts off an egg. The packing shed's press does the same over the baskets. Drawn, so it works in Warrens already made; the caves and stairs are only in Warrens made from 0.11.0 on.
 
-### Next version: recipes in the recipe book (2026-12-29)
+### 0.11.1: the name, and recipes in the recipe book (2026-12-29)
 
+- Easter Burrow in the mod list and as the name of the Creative tab. A README with pictures (`docs/images`).
 - The recipe book shows only recipes a player has unlocked, and nothing unlocked ours, so searching it found none of them. Each recipe now has an unlock (`data/easter/advancement/recipes`): having any one of its ingredients, or for a hollow egg's foil, the egg.
 - `recipe` in `tools/build_data.py` writes both files. `RecipeBookTest` checks that every recipe has its unlock.

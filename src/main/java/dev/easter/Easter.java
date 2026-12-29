@@ -19,7 +19,7 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** The Easter mod. Design: DESIGN.md. */
+/** Easter Burrow. Design: DESIGN.md. */
 public class Easter implements ModInitializer {
 	public static final String MOD_ID = "easter";
 	public static final Logger LOG = LoggerFactory.getLogger("Easter");

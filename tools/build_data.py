@@ -1,4 +1,4 @@
-"""Write the Easter mod's JSON and textures. Usage: python3 -I tools/build_data.py. Everything here is original."""
+"""Write Easter Burrow's JSON and textures. Usage: python3 -I tools/build_data.py. Everything here is original."""
 import json, math, os, random, struct, zlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
@@ -450,7 +450,7 @@ for name in ITEMS:
         "entries": [{"type": "minecraft:item", "name": f"easter:{name}", **({"modifier": {
             "type": "minecraft:copy_components", "include": [*keeps, "minecraft:custom_name"], "source": "block_entity"}} if keeps else {})}], "rolls": 1}]})
 out("assets/easter/lang/en_us.json", {
-    "itemGroup.easter": "Easter",
+    "itemGroup.easter": "Easter Burrow",
     **{f"block.easter.{k}": v for k, v in ITEMS.items()},
     **{f"block.easter.{k}_chocolate_stream": f"Pouring {k.title()} Chocolate" for k in CHOCOLATE},
     **{f"item.easter.{k}_chocolate_egg": f"{k.title()} Chocolate Egg" for k in CHOCOLATE},
