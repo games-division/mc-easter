@@ -2,7 +2,7 @@
 
 Name: **Easter Burrow** (**owner**, 2026-12-29: "Let's go with Easter Burrow"; it was called the Easter mod until 0.11.0). The id stays `easter`, as worlds already use it. A separate Fabric mod, not an add-on: Christmas Eaves isn't needed to play it. Licence: MPL-2.0.
 
-Status: 0.11.1, an alpha. Section 12 says what's built.
+Status: 0.11.2, an alpha. Section 12 says what's built.
 
 Status key: **owner** = the owner's call, with the date; **proposed** = waiting for the owner; **open** = still to decide.
 
@@ -327,3 +327,9 @@ Owner: "The side cave with the treasure appears to always be in the same spot, a
 - Easter Burrow in the mod list and as the name of the Creative tab. A README with pictures (`docs/images`).
 - The recipe book shows only recipes a player has unlocked, and nothing unlocked ours, so searching it found none of them. Each recipe now has an unlock (`data/easter/advancement/recipes`): having any one of its ingredients, or for a hollow egg's foil, the egg.
 - `recipe` in `tools/build_data.py` writes both files. `RecipeBookTest` checks that every recipe has its unlock.
+
+### 0.11.2: the icon (2026-12-29)
+
+- Owner, choosing from three: "The 1st one." The Easter Bunny at the door of his mound, with a basket of eggs. The others were the Bunny popping out of a painted egg, and his egg house seen through the egg arch (the owner's first pick, but hard to read when small).
+- Drawn by `tools/draw_icon.py` (original art). `art/icon.png` is the 1024 px master; the mod ships the 512 px one, `assets/easter/icon.png`.
+- The other two are kept in `art/ideas` (owner: "keep a record of the other two designs. The third may indeed make a good banner"): `hatching.png` and `looking-in.png`. The same tool draws them.

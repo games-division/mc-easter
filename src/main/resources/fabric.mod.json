@@ -10,6 +10,7 @@
 		"issues": "https://github.com/games-division/mc-easter/issues"
 	},
 	"license": "MPL-2.0",
+	"icon": "assets/easter/icon.png",
 	"environment": "*",
 	"entrypoints": {"main": ["dev.easter.Easter"], "client": ["dev.easter.client.EasterClient"]},
 	"mixins": ["easter.mixins.json", {"config": "easter.client.mixins.json", "environment": "client"}],
