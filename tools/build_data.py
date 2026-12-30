@@ -275,7 +275,7 @@ out("assets/easter/models/item/hand_painted_egg.json", {"parent": "minecraft:blo
     "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.7, 0.7, 0.7]}}})
 # A hollow egg: drawn by the game, in its foil
 out("assets/easter/blockstates/hollow_egg.json", {"variants": {"": {"model": "easter:block/hidden_egg"}}})
-out("assets/easter/models/item/hollow_egg.json", {"parent": "minecraft:block/block", "gui_light": "side", "textures": {"particle": "minecraft:block/pink_concrete"}, "display": {
+out("assets/easter/models/item/hollow_egg.json", {"parent": "minecraft:block/block", "gui_light": "front", "textures": {"particle": "minecraft:block/pink_concrete"}, "display": {
     "gui": {"rotation": [20, 30, 0], "scale": [1, 1, 1]}, "fixed": {"rotation": [0, 180, 0], "scale": [0.9, 0.9, 0.9]}, "ground": {"translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
     "thirdperson_righthand": {"rotation": [75, 0, 0], "translation": [0, 2.5, 0], "scale": [0.5, 0.5, 0.5]},
     "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 2.5, 0], "scale": [0.36, 0.36, 0.36]}}})
@@ -441,9 +441,21 @@ ITEMS = {"sunstone": "Sunstone", "skystone": "Skystone", "cloudstone": "Cloudsto
          "dark_chocolate": "Melted Dark Chocolate", "white_chocolate": "Melted White Chocolate",
          "easter_basket": "Easter Basket", "hunt_sign": "Egg Hunt Sign", "egg_heap": "Heap of Easter Eggs",
          "painted_egg": "Painted Egg", "hand_painted_egg": "Hand-painted Egg", "paint_jars": "Paint Jars", "egg_sketch": "Egg Design", "hollow_egg": "Large Hollow Egg"}
+# How a block's shown in a slot, where its own view would be too small or side on: turn, scale, move up, and anything to add.
+# In the hand, on the ground and in an item frame it's still the block's model.
+ICONS = {"hunt_sign": ([0, 180, 0], 0.7, -2.4, [box([3, 4.8, 6.7], [13, 15.2, 7], None, north={"texture": "#drawing", "uv": [3, 3, 13, 14]})]),
+         "egg_sketch": ([0, 180, 0], 1.1, 0, []), "painted_egg": ([0, 0, 0], 1.1, 1.2, []),
+         "paint_jars": ([30, 225, 0], 1.05, 4.5, []), "easter_basket": ([30, 225, 0], 0.85, 0.5, [])}
+for name, (turn, scale, up, more) in ICONS.items():
+    own = os.path.join(ROOT, f"assets/easter/models/block/{name}.json")
+    out(f"assets/easter/models/item/{name}_icon.json", {"parent": f"easter:block/{name}", "gui_light": "front", **({"textures": {"drawing": "easter:block/egg_sketch_0"}} if name == "hunt_sign" else {}),
+        **({"elements": json.load(open(own))["elements"] + more} if more else {}),
+        "display": {"gui": {"rotation": turn, "translation": [0, up, 0], "scale": [scale] * 3}}})
 for name in ITEMS:
     keeps = {"hand_painted_egg": ["easter:egg_art"], "hollow_egg": ["easter:egg_gift", "minecraft:dyed_color"]}.get(name)
     out(f"assets/easter/items/{name}.json", {"model": {"type": "minecraft:special", "base": f"easter:item/{name}", "model": {"type": f"easter:{name}"}} if keeps
+        else {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": f"easter:item/{name}_icon"}}],
+              "fallback": {"type": "minecraft:model", "model": f"easter:block/{name}"}} if name in ICONS
         else {"type": "minecraft:model", "model": f"easter:block/{name}"}})
     out(f"data/easter/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [{
         **({} if name == "hollow_egg" else {"condition": {"type": "minecraft:survives_explosion"}}),  # what's inside is never lost

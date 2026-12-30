@@ -1,6 +1,19 @@
 {
 	"model": {
-		"type": "minecraft:model",
-		"model": "easter:block/painted_egg"
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": "gui",
+				"model": {
+					"type": "minecraft:model",
+					"model": "easter:item/painted_egg_icon"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "easter:block/painted_egg"
+		}
 	}
 }

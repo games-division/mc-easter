@@ -335,3 +335,9 @@ Owner: "The side cave with the treasure appears to always be in the same spot, a
 - The other two are kept in `art/ideas` (owner: "keep a record of the other two designs. The third may indeed make a good banner"): `hatching.png` and `looking-in.png`. The same tool draws them.
 - **Banner** (2026-12-30): `art/banner.png`, 2400 x 800, at the top of the README. The looking-in design made wide, with the name in block letters and the factory's belt running past the house. `tools/draw_icon.py art/banner.png banner` draws it.
 - **Recipe pictures** (2026-12-30, owner: "we don't have the recipe images like we use in the other mods"): in the README's recipe table, from `docs/recipes/`. Taken in the game by `the-farm/tools/recipe-shots` (`run-easter.sh`, then `easter-gifs.py`), which stops if a recipe has no picture. A choice of egg, wood or dye is an animation.
+
+### 0.11.3: icons you can make out (2026-12-30)
+
+- Owner, on the recipe pictures: "Why do the eggs use a 3d version? Yes I think improve them please." They're blocks, and a block's icon is its model, seen from the corner and small.
+- The hunt sign, egg design and painted egg face you in a slot; those, the paint jars and the basket are larger. `ICONS` in `tools/build_data.py`. The sign's icon has a drawn egg on its paper. In the hand, on the ground and in an item frame they're still the block's model.
+- The large hollow egg stays 3D, lit from the front, so half of it isn't dark. Being 3D sets it apart from the small chocolate eggs.
