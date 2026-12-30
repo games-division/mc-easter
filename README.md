@@ -69,20 +69,21 @@ Click the **paint jars** with any chicken's egg. There are brushes, fill, rings,
 
 ## Recipes
 
-Each recipe appears in the recipe book once you have one of its ingredients.
+Each recipe appears in the recipe book once you have one of its ingredients. Where there's a choice of egg, wood or dye, the picture goes through them.
 
-| Result | Recipe |
-|---|---|
-| **Milk Chocolate Egg ×4** | 2 cocoa beans, sugar and a milk bucket, in any order. |
-| **Dark Chocolate Egg ×4** | 4 cocoa beans and sugar, in any order. |
-| **White Chocolate Egg ×4** | Cocoa beans, 2 sugar and a milk bucket, in any order. |
-| **Large Hollow Egg** | 4 chocolate eggs of any kind in a ring, with the middle empty. Add a dye later to change the foil: what's inside stays there. |
-| **Hot Cross Bun ×2** | 3 wheat in a row, with sugar above the middle and sweet berries below. |
-| **Easter Basket** | A stick at the top; wheat, gap, wheat; 3 wheat. |
-| **Egg Hunt Sign** | 3 planks; plank, any chicken's egg, plank; stick, gap, stick. |
-| **Paint Jars** | Pink, yellow, light blue and lime dye with a glass bottle, in any order. |
-| **Painted Egg** (ornament) | Any chicken's egg with pink, yellow and light blue dye, in any order. |
-| **Egg Design ×2** (for the wall) | Paper with pink and yellow dye, in any order. |
+| Result | Recipe | Picture |
+|---|---|---|
+| **Milk Chocolate Egg ×4** | 2 cocoa beans, sugar and a milk bucket, in any order. | ![Milk Chocolate Egg recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/milk_chocolate_egg-205a29cc.png) |
+| **Dark Chocolate Egg ×4** | 4 cocoa beans and sugar, in any order. | ![Dark Chocolate Egg recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/dark_chocolate_egg-779bc58f.png) |
+| **White Chocolate Egg ×4** | Cocoa beans, 2 sugar and a milk bucket, in any order. | ![White Chocolate Egg recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/white_chocolate_egg-dbc8c68c.png) |
+| **Large Hollow Egg** | 4 chocolate eggs of any kind in a ring, with the middle empty. | ![Large Hollow Egg recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/hollow_egg-21b00c5f.gif) |
+| **New foil** | A large hollow egg and any dye. What's inside stays there. | ![New foil recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/hollow_egg_foil-93066627.gif) |
+| **Hot Cross Bun ×2** | 3 wheat in a row, with sugar above the middle and sweet berries below. | ![Hot Cross Bun recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/hot_cross_bun-d0d4ffb9.png) |
+| **Easter Basket** | A stick at the top; wheat, gap, wheat; 3 wheat. | ![Easter Basket recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/easter_basket-9eddae09.png) |
+| **Egg Hunt Sign** | 3 planks; plank, any chicken's egg, plank; stick, gap, stick. | ![Egg Hunt Sign recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/hunt_sign-adc0a955.gif) |
+| **Paint Jars** | Pink, yellow, light blue and lime dye with a glass bottle, in any order. | ![Paint Jars recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/paint_jars-27d128b5.png) |
+| **Painted Egg** (ornament) | Any chicken's egg with pink, yellow and light blue dye, in any order. | ![Painted Egg recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/painted_egg-80cca0eb.gif) |
+| **Egg Design ×2** (for the wall) | Paper with pink and yellow dye, in any order. | ![Egg Design recipe](https://raw.githubusercontent.com/games-division/mc-easter/main/docs/recipes/egg_sketch-e121cb2d.png) |
 
 ## Commands
 
