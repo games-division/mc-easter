@@ -333,3 +333,4 @@ Owner: "The side cave with the treasure appears to always be in the same spot, a
 - Owner, choosing from three: "The 1st one." The Easter Bunny at the door of his mound, with a basket of eggs. The others were the Bunny popping out of a painted egg, and his egg house seen through the egg arch (the owner's first pick, but hard to read when small).
 - Drawn by `tools/draw_icon.py` (original art). `art/icon.png` is the 1024 px master; the mod ships the 512 px one, `assets/easter/icon.png`.
 - The other two are kept in `art/ideas` (owner: "keep a record of the other two designs. The third may indeed make a good banner"): `hatching.png` and `looking-in.png`. The same tool draws them.
+- **Banner** (2026-12-30): `art/banner.png`, 2400 x 800, at the top of the README. The looking-in design made wide, with the name in block letters and the factory's belt running past the house. `tools/draw_icon.py art/banner.png banner` draws it.

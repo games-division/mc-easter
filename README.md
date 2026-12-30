@@ -1,5 +1,7 @@
 # Easter Burrow
 
+![Easter Burrow: the name in block letters over a belt of painted eggs, with the Easter Bunny beside his egg house](art/banner.png)
+
 Minecraft 26.3 · Fabric · requires Fabric API · install on the server **and** every client. The mod id is `easter`.
 
 **Follow a path down into the Easter Bunny's underground home, where rabbits run a working chocolate egg factory.** Hunt for treasure caves, swap carrots with the Bunny, paint your own eggs and run egg hunts for your friends. On Easter Sunday he comes to you.

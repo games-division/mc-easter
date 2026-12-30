@@ -2,16 +2,17 @@
 Draw the Easter Burrow icon, or one of the two designs that weren't chosen (kept in art/ideas).
   burrow-door: the Easter Bunny at the door of his burrow, with a basket of eggs. The icon.
   hatching:    the Bunny popping out of a big painted egg.
-  looking-in:  his egg house, seen through the egg-shaped arch. Hard to read when small, but would make a banner.
+  looking-in:  his egg house, seen through the egg-shaped arch. Hard to read when small, but it became the banner.
+  banner:      looking-in made wide (3:1), with the name in block letters and the factory's belt running past.
 A small voxel ray caster (after Christmas Eaves' tools/draw_icon.py): perspective, shadows, ambient occlusion, glow. All original art, no game assets.
-Usage: uv run --with pillow --with numpy python -I tools/draw_icon.py <out.png> [design, default burrow-door] [render size, default 1536]
-Writes <out.png> at 1024 px and <out>-512.png (the size the mod ships).
+Usage: uv run --with pillow --with numpy python -I tools/draw_icon.py <out.png> [design, default burrow-door] [render size (height), default 1536; 1200 for the banner]
+Writes <out.png> at 1024 px and <out>-512.png (the size the mod ships). The banner is written once, at 2400 x 800.
 """
 import sys
 import numpy as np
 from PIL import Image, ImageFilter
 rnd = np.random.default_rng(28)
-NX, NY, NZ = 160, 150, 160
+NX, NY, NZ = 480 if "banner" in sys.argv[2:3] else 160, 150, 160
 dims = np.array([NX, NY, NZ])
 col = np.zeros((NX, NY, NZ, 3), np.float32); solid = np.zeros((NX, NY, NZ), bool)
 glow = np.zeros((NX, NY, NZ), np.float32); hero = np.zeros((NX, NY, NZ), bool); lights = []
@@ -107,11 +108,11 @@ def cast(O, D, limit, solid=solid):
         ax = tm.argmin(1); r = np.arange(len(idx)); t = tm[r, ax]; c[r, ax] += step[r, ax]; tm[r, ax] += td[r, ax]
         ok = ((c >= 0) & (c < dims)).all(1); idx, c, tm, td, step, ax, t = idx[ok], c[ok], tm[ok], td[ok], step[ok], ax[ok], t[ok]
     return hit, axis, dist
-def render(out, R, eye, look, fov, sky, sun=(-.5, .68, .55), sunc=(1.5, 1.36, 1.08), amb=(.50, .60, .78), haze=None, rimc=(1., .86, .5)):
+def render(out, R, eye, look, fov, sky, sun=(-.5, .68, .55), sunc=(1.5, 1.36, 1.08), amb=(.50, .60, .78), haze=None, rimc=(1., .86, .5), wide=1):
     eye, look = np.array(eye, float), np.array(look, float); f = look - eye; f /= np.linalg.norm(f)
-    right = np.cross(f, [0, 1, 0]); right /= np.linalg.norm(right); up = np.cross(right, f); u = (np.arange(R) + .5) / R * 2 - 1; U, V = np.meshgrid(u, -u)
+    right = np.cross(f, [0, 1, 0]); right /= np.linalg.norm(right); up = np.cross(right, f); u = (np.arange(R) + .5) / R * 2 - 1; W = R * wide; U, V = np.meshgrid((np.arange(W) + .5) / R * 2 - wide, -u)
     D = (f + fov * (U[..., None] * right + V[..., None] * up)).reshape(-1, 3); D /= np.linalg.norm(D, axis=1, keepdims=True); O = np.broadcast_to(eye, D.shape)
-    hit, axis, dist = cast(O, D, 480); H = np.nonzero(hit[:, 0] >= 0)[0]; c, ax = hit[H].astype(int), axis[H].astype(int)
+    hit, axis, dist = cast(O, D, 480 * wide); H = np.nonzero(hit[:, 0] >= 0)[0]; c, ax = hit[H].astype(int), axis[H].astype(int)
     N = np.zeros((len(H), 3)); N[np.arange(len(H)), ax] = -np.sign(D[H, ax]); P = eye + D[H] * dist[H, None]
     occ = solid.astype(np.float32)
     for r in (1, 2, 3):
@@ -126,21 +127,23 @@ def render(out, R, eye, look, fov, sky, sun=(-.5, .68, .55), sunc=(1.5, 1.36, 1.
     px = base * light * (1 - em[:, None]) + base * em[:, None] * 1.7
     if haze is not None:
         lo, hi, hc = haze; k = np.clip((dist[H] - lo) / (hi - lo), 0, 1)[:, None] * ~hero[c[:, 0], c[:, 1], c[:, 2]][:, None] * .75; px = px * (1 - k) + rgb(hc) ** 2.2 * k
-    bg = np.array(Image.fromarray(sky.clip(0, 255).astype(np.uint8)).resize((R, R), Image.NEAREST), np.float64) / 255
-    img = (bg ** 2.2).reshape(-1, 3); img[H] = px; mask = np.zeros(R * R, bool); mask[H[hero[c[:, 0], c[:, 1], c[:, 2]]]] = True; img, mask = img.reshape(R, R, 3), mask.reshape(R, R)
+    bg = np.array(Image.fromarray(sky.clip(0, 255).astype(np.uint8)).resize((W, R), Image.NEAREST), np.float64) / 255
+    img = (bg ** 2.2).reshape(-1, 3); img[H] = px; mask = np.zeros(R * W, bool); mask[H[hero[c[:, 0], c[:, 1], c[:, 2]]]] = True; img, mask = img.reshape(R, W, 3), mask.reshape(R, W)
     def blur(a, r):
-        ch = [Image.fromarray(a[..., i].astype(np.float32)).resize((R // 4, R // 4), Image.BOX) for i in range(3)]; g = r * R / 4096; n = int(g * 3) + 1
+        ch = [Image.fromarray(a[..., i].astype(np.float32)).resize((W // 4, R // 4), Image.BOX) for i in range(3)]; g = r * R / 4096; n = int(g * 3) + 1
         k = np.exp(-np.arange(-n, n + 1) ** 2 / (2 * g * g)); k /= k.sum(); a = np.stack([np.asarray(x) for x in ch], -1)
         for i in (0, 1): a = np.apply_along_axis(np.convolve, i, a, k, "same")
-        return np.stack([np.asarray(Image.fromarray(a[..., i].astype(np.float32)).resize((R, R), Image.BICUBIC)) for i in range(3)], -1)
-    b = np.zeros((R * R, 3)); b[H] = (base * (em > .7)[:, None]) * 1.4; b = b.reshape(R, R, 3); img = img + blur(b, 16) * .6 + blur(b, 60) * .6
+        return np.stack([np.asarray(Image.fromarray(a[..., i].astype(np.float32)).resize((W, R), Image.BICUBIC)) for i in range(3)], -1)
+    b = np.zeros((R * W, 3)); b[H] = (base * (em > .7)[:, None]) * 1.4; b = b.reshape(R, W, 3); img = img + blur(b, 16) * .6 + blur(b, 60) * .6
     m = Image.fromarray((mask * 255).astype(np.uint8)); w = max(3, R // 300 | 1); rim = np.asarray(m.filter(ImageFilter.MaxFilter(w)), float) / 255 * ~mask
     img = img * (1 - rim[..., None] * .7) + np.array(rimc) * rim[..., None] * .7
     img = np.where(img > .75, .75 + (1 - np.exp(-(img - .75) / .4)) * .25, img)
-    im = Image.fromarray((np.clip(img, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8)); im.resize((1024, 1024), Image.LANCZOS).save(out)
+    im = Image.fromarray((np.clip(img, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8))
+    if wide > 1: return im.resize((800 * wide, 800), Image.LANCZOS).save(out)
+    im.resize((1024, 1024), Image.LANCZOS).save(out)
     im.resize((512, 512), Image.LANCZOS).save(out.replace(".png", "-512.png"))
-def daysky(C=128, sun=None, rays=None, top=(74, 164, 236), low=(206, 238, 252), clouds=((14, 26, 26), (94, 16, 24), (104, 52, 18), (2, 58, 16))):
-    g = np.floor((np.arange(C) + .5) / C * 32) / 32; sky = np.zeros((C, C, 3)); yy, xx = np.mgrid[0:C, 0:C]
+def daysky(C=128, sun=None, rays=None, top=(74, 164, 236), low=(206, 238, 252), clouds=((14, 26, 26), (94, 16, 24), (104, 52, 18), (2, 58, 16)), wide=1):
+    g = np.floor((np.arange(C) + .5) / C * 32) / 32; sky = np.zeros((C, C * wide, 3)); yy, xx = np.mgrid[0:C, 0:C * wide]
     for i in range(3): sky[..., i] = np.interp(g, [0, .75, 1], [top[i], low[i], low[i]])[:, None]
     if rays:
         a = np.arctan2(yy - rays[1], xx - rays[0]); k = ((a / (2 * np.pi) * 20) % 1 < .5)[..., None] * .22; sky = sky * (1 - k) + np.array([255, 246, 196]) * k
@@ -151,7 +154,7 @@ def daysky(C=128, sun=None, rays=None, top=(74, 164, 236), low=(206, 238, 252), 
         sky[y + 6:y + 7, max(0, x):x + w] = (222, 238, 250)
     return sky
 
-SIZE = int(sys.argv[3]) if len(sys.argv) > 3 else 1536
+SIZE = int(sys.argv[3]) if len(sys.argv) > 3 else 1200 if "banner" in sys.argv[2:3] else 1536
 DESIGN = sys.argv[2] if len(sys.argv) > 2 else "burrow-door"
 
 # ---------------------------------------------------------------- burrow-door
@@ -237,5 +240,78 @@ elif DESIGN == "looking-in":
     noshade[:, :, 126:152] = True; noshade[76:140, :112, 112:152] = False; noshade[20:62, :50, 126:152] = False
     basket(40, G, 137, 1.12)
     render(sys.argv[1], SIZE, (80, 74, 380), (80, 67, 85), .272, daysky(sun=(64, 24, 9), clouds=((88, 44, 20), (26, 46, 14))), sun=(-.22, .42, .88), sunc=(1.22, 1.12, .92), amb=(.42, .50, .66))
+
+# ---------------------------------------------------------------- banner
+elif DESIGN == "banner":
+    ground()
+    # ---- the egg house, as in looking-in
+    cx, y0, cz, R0, H0 = 326, G - 7, 46, 42, 106
+    m = eggmask(cx, y0, cz, R0, H0); put(m, paint(cx, y0, cz, H0, m, ((92, 190, 236), (246, 104, 164), (255, 214, 84), (255, 250, 240), (255, 250, 240))), .03)
+    face = lambda x, y: cz + np.sqrt(max(0, eggr((y - y0) / H0, R0) ** 2 - (x - cx) ** 2))
+    for wx in (cx - 20, cx, cx + 20):
+        wy, front = G + 50, face(wx, G + 50); w = np.hypot((X - wx) / 7.5, (Y - wy) / 9.5) < 1; near = np.abs(Z - front) < 5
+        put(w & near, (176, 108, 66), .05); pane = np.hypot((X - wx) / 5.6, (Y - wy) / 7.6) < 1
+        put(pane & near & (np.abs(X - wx) > .9) & (np.abs(Y - wy) > .9), (255, 206, 92), .02, .45)
+    d = int(face(cx, G + 12)); arch = lambda r, h: (np.abs(X - cx) < r) & (Y >= G) & ((Y < G + h - r) | (np.hypot(X - cx, Y - (G + h - r)) < r))
+    put(arch(12, 33) & (Z > cz) & (Z < d + 6), (252, 214, 222), .04); put(arch(9, 29) & (Z >= d + 4) & (Z < d + 7), (206, 84, 122), .05); box(cx + 4, G + 12, d + 7, cx + 7, G + 15, d + 9, YEL, 0)
+    path = lambda x, z: np.abs(x - cx - 3 + 9 * np.sin((z - d) / 22))
+    put((path(X, Z) < 10) & (Y >= G - 1) & (Y < G) & (Z > d), (214, 174, 112), .07, 0, False)
+    for tx, tz, k in ((371, 22, 1.2),):  # a cherry tree
+        box(tx - 3, G, tz - 3, tx + 4, G + 36 * k, tz + 4, (92, 56, 60), .08, 0, False)
+        for dx, dy, dz, r in ((0, 46, 0, 19), (-11, 38, 5, 12), (12, 40, -4, 13)): put(ell(tx + dx, G + dy * k, tz + dz, r, r * .72, r, 3), (252, 172, 208), .07, 0, False)
+    # ---- the factory's belt, carrying painted eggs to the house
+    b0, b1, bz = 20, 288, 88
+    box(b0, G + 7, bz - 10, b1, G + 11, bz + 10, (70, 72, 84), .05, 0, False)
+    for x in range(b0, b1, 8): box(x, G + 10, bz - 9, x + 2, G + 11, bz + 9, (112, 116, 130), .03, 0, False)
+    for z in (bz - 11, bz + 9): box(b0, G + 5, z, b1, G + 12, z + 2, (92, 84, 112), .05, 0, False)
+    for x in range(b0 + 4, b1, 10): put((np.hypot(X - x, Y - G - 8.5) < 2.7) & (Z > bz + 10) & (Z < bz + 13), YEL, .03, 0, False)  # rollers
+    for x in range(b0 + 8, b1, 32):
+        for z in (bz - 10, bz + 7): box(x, G, z, x + 4, G + 6, z + 3, (150, 104, 62), .07, 0, False)
+    pals = (((WHITE, PINK, BLUE, YEL, LIME), 0), ((YEL, WHITE, LILAC, PINK), 1), ((BLUE, WHITE, YEL, PINK), 2), ((PINK, WHITE, LIME, YEL), 1), ((LILAC, YEL, WHITE, PINK), 2), ((LIME, WHITE, PINK, YEL), 1))
+    for i, x in enumerate(range(52, 280, 32)): egg(x, G + 11, bz, 9, 21.5, *pals[i % 6])
+    bx, bnz = 392, 134  # where the Bunny stands
+    for _ in range(420):
+        x, z = rnd.integers(3, NX - 3), rnd.integers(56, 126)
+        if np.hypot(x - cx, z - cz) < 46 or path(x, z) < 14 or (x < b1 + 3 and abs(z - bz) < 15): continue
+        flower(x, G, z, (WHITE, PINK, YEL, LILAC, (255, 150, 60))[rnd.integers(5)], True)
+    # ---- the cave wall, with painted stones round a wide opening
+    wall = (Z >= 128) & (Z < 150); mx, my = NX / 2, 56
+    gap = lambda grow: (np.abs((X - mx) / (188 + grow)) ** 6 + np.abs((Y - my) / (77 + grow)) ** 6) < 1
+    hole = gap(0); n = np.sin(X / 7) * np.cos(Y / 8) + np.sin((X + Y) / 10)
+    put(wall & ~hole, (66, 68, 78), .10, 0, False); put(wall & ~hole & (n > .2), (62, 98, 44), .11, 0, False)
+    t = np.linspace(0, 2 * np.pi, 4001); ex = 188 * np.sign(np.cos(t)) * np.abs(np.cos(t)) ** (2 / 6); ey = 77 * np.sign(np.sin(t)) * np.abs(np.sin(t)) ** (2 / 6)
+    run = np.r_[0, np.cumsum(np.hypot(np.diff(ex), np.diff(ey)))]; ta = np.unwrap(np.arctan2(ey / 77, ex / 188))  # stones of even length along the edge
+    along = np.interp(np.arctan2((Y - my) / 77, (X - mx) / 188) % (2 * np.pi), ta, run) / run[-1] * 35
+    edge = wall & ~hole & gap(11); a = np.floor(along) % 5
+    for i, c in enumerate((PINK, YEL, BLUE, LIME, LILAC)): put(edge & (a == i), tuple(int(v * .62 + 14) for v in c), .06, 0, False)
+    put(edge & (np.abs((along + .5) % 1 - .5) < .05), (104, 104, 112), .06, 0, False)
+    def vine(x, l):
+        t = int(np.nonzero(~solid[x, :, 148] & (np.arange(NY) > 50))[0][-1]) + 1
+        for i in range(l):
+            box(x + int(1.4 * np.sin(i / 3)), t - i, 146, x + 3 + int(1.4 * np.sin(i / 3)), t - i + 1, 149, (96, 160, 58), .12, 0, False)
+            if i % 8 == 6: box(x - 1, t - i, 148, x + 2, t - i + 3, 151, (255, 176, 60), .0, .6, False)
+    for x, l in ((288, 26), (298, 16), (408, 14)): vine(x, l)
+    # ---- the name, in block letters
+    FONT = {"E": "11111 1.... 1.... 1111. 1.... 1.... 11111", "A": ".111. 1...1 1...1 11111 1...1 1...1 1...1", "S": ".1111 1.... 1.... .111. ....1 ....1 1111.",
+            "T": "11111 ..1.. ..1.. ..1.. ..1.. ..1.. ..1..", "R": "1111. 1...1 1...1 1111. 1.1.. 1..1. 1...1", "B": "1111. 1...1 1...1 1111. 1...1 1...1 1111.",
+            "U": "1...1 1...1 1...1 1...1 1...1 1...1 .111.", "O": ".111. 1...1 1...1 1...1 1...1 1...1 .111.", "W": "1...1 1...1 1...1 1.1.1 1.1.1 11.11 1...1"}
+    PW, PH, LZ, left = 6, 5, 128, 66
+    for word, top in (("EASTER", 121), ("BURROW", 81)):
+        for back in (True, False):
+            for i, ch in enumerate(word):
+                c = np.array((PINK, YEL, BLUE, LIME, LILAC)[(i + (word == "BURROW") * 2) % 5], float)
+                for row, bits in enumerate(FONT[ch].split()):
+                    for q, bit in enumerate(bits):
+                        if bit == ".": continue
+                        x, y = left + (i * 6 + q) * PW, top - (row + 1) * PH
+                        if back: box(x - 2, y - 2, LZ - 8, x + PW + 2, y + PH + 2, LZ, (74, 38, 84), .03)
+                        else: box(x, y, LZ, x + PW, y + PH, LZ + 6, tuple(c + (255 - c) * (.42 if row < 2 else .2 if row < 4 else 0)), .025, .12)
+    body(bx, G, bnz, 1.2); head(bx, G + 43, bnz + 1, 1.36)
+    put(ell(bx - 15, G + 21, bnz + 5, 4.6, 8, 5), FUR, .02); put(ell(bx + 15, G + 21, bnz + 5, 4.6, 8, 5), FUR, .02)
+    noshade[:, :, 136:152] = True; noshade[:, 125:, 126:152] = True; noshade[:50, :, 126:152] = True; noshade[430:, :, 126:152] = True; noshade[bx - 32:bx + 42, :112, 112:152] = False
+    noshade[60:285, 42:, 118:136] = True
+    basket(286, G, 134, 1.0)
+    render(sys.argv[1], SIZE, (NX / 2, 82, 720), (NX / 2, 71, 85), .117, daysky(wide=3, sun=(306, 24, 9), clouds=((262, 46, 20), (268, 28, 20), (10, 62, 22))),
+           sun=(-.22, .42, .88), sunc=(1.22, 1.12, .92), amb=(.42, .50, .66), wide=3)
 else:
     sys.exit("No such design: " + DESIGN)
